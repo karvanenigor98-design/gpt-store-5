@@ -23,7 +23,7 @@ function lockGptGoStorefrontPrice(plans: ExtendedPlan[]): ExtendedPlan[] {
   });
 }
 
-const LOCKED_STOREFRONT_PLAN_IDS = ["plus-std", "plus-fast", "pro-5x", "pro-20x"] as const;
+const LOCKED_STOREFRONT_PLAN_IDS = ["plus-ready", "plus-std", "plus-fast", "pro-5x", "pro-20x"] as const;
 
 function lockGptListPrices(plans: ExtendedPlan[]): ExtendedPlan[] {
   const canonical = new Map(
@@ -66,7 +66,14 @@ export function mergeGptStorefrontPlans(overlays?: ExtendedPlan[] | null, now = 
 
   for (const plan of overlays ?? []) {
     if (!plan?.id) continue;
-    if (plan.inStock === false || GPT_PUBLIC_HIDDEN_PLAN_IDS.has(plan.id)) {
+    if (GPT_PUBLIC_HIDDEN_PLAN_IDS.has(plan.id)) {
+      byId.delete(plan.id);
+      continue;
+    }
+    if (plan.inStock === false) {
+      if (LOCKED_STOREFRONT_PLAN_IDS.includes(plan.id as (typeof LOCKED_STOREFRONT_PLAN_IDS)[number])) {
+        continue;
+      }
       byId.delete(plan.id);
       continue;
     }

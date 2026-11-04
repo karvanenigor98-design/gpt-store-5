@@ -4,8 +4,9 @@ import { useState, useEffect, useMemo, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check, Loader2 } from "lucide-react";
-import { PLUS_PLANS, PRO_PLANS, PLUS_READY_CHECKOUT_WARNING, type ExtendedPlan } from "@/lib/chatgpt-data";
+import { PLUS_PLANS, PRO_PLANS, type ExtendedPlan } from "@/lib/chatgpt-data";
 import { TokenSafetyBlock } from "@/components/ui/TokenSafetyBlock";
+import { PlusReadyNotice } from "@/components/landing/PlusReadyNotice";
 import { PlusStdAccessNotice } from "@/components/landing/PlusStdAccessNotice";
 import { cn } from "@/lib/utils";
 import { formatPallyCheckoutError } from "@/lib/payments/pally-env-hint";
@@ -110,9 +111,7 @@ export function CheckoutFlow({
   // Предвыбор тарифа из URL (?plan=…) или checkout intent — цель один раз
   useEffect(() => {
     if (!authGate.ready || urlPlanInitDoneRef.current) return;
-    let planId = searchParams.get("plan") ?? authGate.intent?.planId ?? null;
-    // «Готовый аккаунт» снят с витрины — старые ссылки → Популярный
-    if (planId === "plus-ready") planId = "plus-std";
+    const planId = searchParams.get("plan") ?? authGate.intent?.planId ?? null;
     if (!planId) return;
     const found = runtimePlans.find((p) => p.id === planId && p.inStock !== false);
     if (!found) return;
@@ -369,11 +368,7 @@ export function CheckoutFlow({
                 </button>
               ))}
             </div>
-            {selectedPlan?.id === "plus-ready" ? (
-              <p className="mt-4 rounded-xl border border-amber-200/80 bg-amber-50 px-3.5 py-3 text-xs leading-relaxed text-amber-900">
-                {PLUS_READY_CHECKOUT_WARNING}
-              </p>
-            ) : null}
+            {selectedPlan?.id === "plus-ready" ? <PlusReadyNotice className="mt-4" /> : null}
             {selectedPlan?.id === "plus-std" ? <PlusStdAccessNotice className="mt-4" /> : null}
             <button
               type="button"
@@ -430,11 +425,7 @@ export function CheckoutFlow({
                     )}
                   </span>
                 </div>
-                {selectedPlan.id === "plus-ready" ? (
-                  <p className="rounded-xl border border-amber-200/80 bg-amber-50 px-3.5 py-3 text-xs leading-relaxed text-amber-900">
-                    {PLUS_READY_CHECKOUT_WARNING}
-                  </p>
-                ) : null}
+                {selectedPlan.id === "plus-ready" ? <PlusReadyNotice /> : null}
                 {selectedPlan.id === "plus-std" ? <PlusStdAccessNotice /> : null}
               </div>
             )}

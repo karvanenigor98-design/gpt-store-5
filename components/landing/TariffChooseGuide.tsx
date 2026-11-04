@@ -168,6 +168,11 @@ export function TariffChooseGuide({
 
 export const GPT_TARIFF_GUIDE_ITEMS: TariffGuideItem[] = [
   {
+    label: "Нужен готовый аккаунт Plus, без своего ChatGPT",
+    hint: "«Готовый аккаунт» — 1 590 ₽, подписка на 30 дней, данные для входа после оплаты.",
+    href: "#plans",
+  },
+  {
     label: "Нужен обычный ChatGPT Plus на ваш аккаунт",
     hint: "Выбирайте «Популярный» — лучший баланс цены и скорости подключения.",
     href: "#pricing",

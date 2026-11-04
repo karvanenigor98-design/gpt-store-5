@@ -95,6 +95,7 @@ export function resolveGptPlanInStock(
 ): boolean {
   // Product decision: keep row for admin/history, never offer on public GPT storefront.
   if (GPT_PUBLIC_HIDDEN_PLAN_IDS.has(planId)) return false;
+  if (planId === "plus-ready") return true;
   if (Object.prototype.hasOwnProperty.call(availability, planId)) {
     return availability[planId] !== false;
   }
