@@ -31,7 +31,8 @@ async function handleRooms(req: NextRequest) {
       const siteParam = req.nextUrl.searchParams.get("site");
       const cacheKey = `${siteParam ?? ""}:${search}`;
       const cached = roomsMemo.get(cacheKey);
-      if (cached && Date.now() - cached.at < 8_000) {
+      const fresh = req.nextUrl.searchParams.get("fresh") === "1";
+      if (!fresh && cached && Date.now() - cached.at < 8_000) {
         return NextResponse.json(cached.rooms);
       }
 

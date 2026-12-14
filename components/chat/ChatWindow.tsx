@@ -313,7 +313,7 @@ export function ChatWindow({
 
   /** Резерв, если Realtime не доставляет события (репликация / RLS). */
   useEffect(() => {
-    const intervalMs = siteSlug === "subs-store" ? 20_000 : 15_000;
+    const intervalMs = siteSlug === "subs-store" ? 20_000 : 5_000;
     const t = window.setInterval(() => {
       if (document.visibilityState === "visible") void loadMessages({ silent: true });
     }, intervalMs);

@@ -43,12 +43,13 @@ export function RoomList({
     return () => window.clearTimeout(t);
   }, [search]);
 
-  const loadRooms = useCallback(async () => {
+  const loadRooms = useCallback(async (opts?: { fresh?: boolean }) => {
     const q = debounced ? `&q=${encodeURIComponent(debounced)}` : "";
+    const freshQ = opts?.fresh ? "&fresh=1" : "";
     const isSubs = siteSlug === "subs-store";
     const url = isSubs
-      ? `/api/admin/subs-store/chat/rooms?list=1${q}`
-      : `/api/chat/rooms?list=1${q}${siteSlug ? `&site=${encodeURIComponent(siteSlug)}` : ""}`;
+      ? `/api/admin/subs-store/chat/rooms?list=1${q}${freshQ}`
+      : `/api/chat/rooms?list=1${q}${siteSlug ? `&site=${encodeURIComponent(siteSlug)}` : ""}${freshQ}`;
     try {
       const fetchRooms = () =>
         fetch(url, {
@@ -89,8 +90,8 @@ export function RoomList({
 
   useEffect(() => {
     const t = window.setInterval(() => {
-      if (document.visibilityState === "visible") void loadRooms();
-    }, 20_000);
+      if (document.visibilityState === "visible") void loadRooms({ fresh: true });
+    }, 5_000);
     return () => window.clearInterval(t);
   }, [loadRooms]);
 
@@ -101,7 +102,7 @@ export function RoomList({
     const scheduleReload = () => {
       if (timer != null) window.clearTimeout(timer);
       timer = window.setTimeout(() => {
-        void loadRooms();
+        void loadRooms({ fresh: true });
       }, 2_000);
     };
 
@@ -124,7 +125,7 @@ export function RoomList({
     const scheduleReload = () => {
       if (timer != null) window.clearTimeout(timer);
       timer = window.setTimeout(() => {
-        void loadRooms();
+        void loadRooms({ fresh: true });
       }, 2_000);
     };
 
