@@ -28,7 +28,7 @@ import {
   resolveAuthSiteContext,
 } from "@/lib/auth/devStoreProfile";
 import { resolvePostLoginPath } from "@/lib/auth/postLoginPath";
-import { isSpotifyStoreHostname } from "@/lib/site-url";
+import { isGptStoreHostname, isSpotifyStoreHostname } from "@/lib/site-url";
 
 function normalizeHost(raw: string | null | undefined): string {
   const value = (raw ?? "").split(",")[0]?.trim() ?? "";
@@ -42,6 +42,25 @@ function resolveRequestHost(request: NextRequest): string {
     normalizeHost(request.headers.get("host")) ||
     request.nextUrl.hostname.toLowerCase()
   );
+}
+
+/** Never redirect the browser to *.vercel.app — that loops with the custom-domain alias. */
+function publicOrigin(request: NextRequest, host: string): string {
+  const h = host.toLowerCase();
+  if (h === "www.spotify-store.ru") return "https://www.spotify-store.ru";
+  if (isSpotifyStoreHostname(h)) return "https://spotify-store.ru";
+  if (h === "www.gptplus-store.ru") return "https://www.gptplus-store.ru";
+  if (isGptStoreHostname(h)) return "https://gptplus-store.ru";
+  const proto =
+    request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim() ||
+    (request.nextUrl.protocol === "http:" ? "http" : "https");
+  if (h && !/\.vercel\.app$/i.test(h)) return `${proto}://${h}`;
+  return request.nextUrl.origin;
+}
+
+function publicAbsoluteUrl(request: NextRequest, host: string, pathAndSearch: string): URL {
+  const path = pathAndSearch.startsWith("/") ? pathAndSearch : `/${pathAndSearch}`;
+  return new URL(path, `${publicOrigin(request, host)}/`);
 }
 
 function resolveBrandIconBase(request: NextRequest): string {
@@ -225,13 +244,7 @@ export async function middleware(request: NextRequest) {
 
   const path = request.nextUrl.pathname;
   const host = resolveRequestHost(request);
-  const protocol = request.nextUrl.protocol;
-  const siteQuery = request.nextUrl.searchParams.get("site");
-
-  const brandIconResponse = maybeRewriteBrandIcon(request);
-  if (brandIconResponse) return brandIconResponse;
-
-  const needsSubsSiteQuery =
+  const authOnSpotifyHost =
     isSpotifyStoreHostname(host) &&
     process.env.NODE_ENV === "production" &&
     (path.startsWith("/admin") ||
@@ -239,13 +252,12 @@ export async function middleware(request: NextRequest) {
       path.startsWith("/dashboard") ||
       path.startsWith("/cabinet") ||
       path.startsWith("/login") ||
-      path.startsWith("/register")) &&
-    siteQuery !== "subs-store";
-  if (needsSubsSiteQuery) {
-    const url = request.nextUrl.clone();
-    url.searchParams.set("site", "subs-store");
-    return NextResponse.redirect(url, 307);
-  }
+      path.startsWith("/register"));
+  const rawSiteQuery = request.nextUrl.searchParams.get("site");
+  const siteQuery = authOnSpotifyHost ? "subs-store" : rawSiteQuery;
+
+  const brandIconResponse = maybeRewriteBrandIcon(request);
+  if (brandIconResponse) return brandIconResponse;
 
   if (path === "/spotify" || path === "/spotify/") {
     const ua = request.headers.get("user-agent");
@@ -262,7 +274,10 @@ export async function middleware(request: NextRequest) {
   const devPort = request.nextUrl.port || null;
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-invoke-pathname", path);
-  requestHeaders.set("x-invoke-search", request.nextUrl.search);
+  const invokeSearch = new URLSearchParams(request.nextUrl.search);
+  if (authOnSpotifyHost) invokeSearch.set("site", "subs-store");
+  const invokeSearchStr = invokeSearch.toString() ? `?${invokeSearch.toString()}` : "";
+  requestHeaders.set("x-invoke-search", invokeSearchStr);
   if (isGptDevPort(devPort)) {
     requestHeaders.set("x-dev-store-profile", "gpt-store");
   } else if (isSubsDevPort(devPort)) {
@@ -271,7 +286,9 @@ export async function middleware(request: NextRequest) {
   if (siteQuery === "subs-store" || siteQuery === "gpt-store") {
     requestHeaders.set("x-site-slug", siteQuery);
   }
-  const incoming = new NextRequest(request.url, { headers: requestHeaders });
+  const incomingUrl = new URL(request.url);
+  if (authOnSpotifyHost) incomingUrl.searchParams.set("site", "subs-store");
+  const incoming = new NextRequest(incomingUrl, { headers: requestHeaders });
 
   const isGptLandingAlias = path === "/gpt" || path === "/gpt-store" || path === "/chatgpt";
 
@@ -290,7 +307,7 @@ export async function middleware(request: NextRequest) {
 
   if (process.env.NODE_ENV === "production" && isSpotifyStoreHostname(host)) {
     if (path === "/" || isGptLandingAlias) {
-      return NextResponse.redirect(new URL("/spotify", request.url));
+      return NextResponse.redirect(publicAbsoluteUrl(request, host, "/spotify"));
     }
   }
 
@@ -364,7 +381,7 @@ export async function middleware(request: NextRequest) {
 
   const guardedSiteSlug: SiteSlug = resolveSiteFromRequest(
     path,
-    request.nextUrl.searchParams.get("site"),
+    siteQuery === "subs-store" || siteQuery === "gpt-store" ? siteQuery : null,
     cookieSiteEarly,
   );
 
@@ -385,31 +402,32 @@ export async function middleware(request: NextRequest) {
     gptCookiesPresent;
 
   if (isProtected && !sessionUiActive && !staffAuthLookupPending && !gptAuthLookupPending) {
-    const url = request.nextUrl.clone();
-    const fullPath = path + (request.nextUrl.search || "");
+    const fullPath = path + (invokeSearchStr || request.nextUrl.search || "");
     const loginSite = resolveAuthSiteContext({
-      siteDirect: request.nextUrl.searchParams.get("site"),
+      siteDirect: siteQuery,
       returnUrl: fullPath,
       cookieSite: cookieSiteEarly,
       port: devPort,
       pathname: path,
-      hostname: request.nextUrl.hostname,
+      hostname: host || request.nextUrl.hostname,
     });
-    url.pathname = "/login";
-    url.search = "";
-    url.searchParams.set("returnUrl", fullPath);
-    url.searchParams.set("site", loginSite);
-    return redirectPreservingCookies(url, supabaseResponse);
+    const loginQs = new URLSearchParams();
+    loginQs.set("returnUrl", fullPath);
+    loginQs.set("site", loginSite);
+    return redirectPreservingCookies(
+      publicAbsoluteUrl(request, host, `/login?${loginQs.toString()}`),
+      supabaseResponse,
+    );
   }
 
   if (isAuthPage && !canSwitchAccount) {
     const siteForLogin: SiteSlug = resolveAuthSiteContext({
-      siteDirect: request.nextUrl.searchParams.get("site"),
+      siteDirect: siteQuery,
       returnUrl: request.nextUrl.searchParams.get("returnUrl"),
       cookieSite: cookieSiteEarly,
       port: devPort,
       pathname: path,
-      hostname: request.nextUrl.hostname,
+      hostname: host || request.nextUrl.hostname,
     });
 
     const loggedInForThisSheet =
@@ -424,7 +442,7 @@ export async function middleware(request: NextRequest) {
           ? returnUrl
           : "/dashboard?site=subs-store";
       const target = resolvePostLoginPath(safeReturn, "client");
-      return redirectPreservingCookies(new URL(target, request.url), supabaseResponse);
+      return redirectPreservingCookies(publicAbsoluteUrl(request, host, target), supabaseResponse);
     }
 
     if (loggedInForThisSheet && siteForLogin !== "subs-store" && gptUser) {
@@ -433,7 +451,7 @@ export async function middleware(request: NextRequest) {
         const role = fast ?? (await withTimeout(resolveServerRole(gptUser), MIDDLEWARE_ROLE_MS));
         const returnUrl = request.nextUrl.searchParams.get("returnUrl");
         const target = resolveStaffAuthRedirect(role, returnUrl);
-        return redirectPreservingCookies(new URL(target, request.url), supabaseResponse);
+        return redirectPreservingCookies(publicAbsoluteUrl(request, host, target), supabaseResponse);
       } catch {
         return supabaseResponse;
       }
@@ -450,7 +468,7 @@ export async function middleware(request: NextRequest) {
         request.nextUrl.search || "",
       );
       if (staffAway) {
-        return redirectPreservingCookies(new URL(staffAway, request.url), supabaseResponse);
+        return redirectPreservingCookies(publicAbsoluteUrl(request, host, staffAway), supabaseResponse);
       }
     } catch {
       /* role probe timeout — не блокируем кабинет в middleware */
