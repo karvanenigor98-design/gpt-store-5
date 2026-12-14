@@ -24,6 +24,7 @@ import { refreshStaffNavBadges } from "@/lib/admin/staff-nav-badges-client";
 import { cn } from "@/lib/utils";
 import type { ChatRoomListItem } from "@/types/chat-ui";
 import { ChatExportMenu } from "@/components/chat/ChatExportMenu";
+import { chatNetworkError, fetchChat, isChatNetworkError } from "@/lib/chat/fetch-chat";
 
 type RoomStatus = NonNullable<ChatRoomListItem["status"]> | "open" | "closed" | "waiting";
 
@@ -150,7 +151,7 @@ export function ChatWindow({
           : isSubs
             ? `/api/subs/chat/messages?thread_id=${encodeURIComponent(sessionId)}`
             : `/api/chat/messages?session_id=${encodeURIComponent(sessionId)}`;
-      const res = await fetch(url, { credentials: "include" });
+      const res = await fetchChat(url);
       const data = (await res.json()) as {
         messages?: ChatMessage[];
         error?: string;
@@ -328,37 +329,63 @@ export function ChatWindow({
     ) => {
       const isSubs = siteSlug === "subs-store";
       const subsStaff = isSubs && viewerIsStaff;
-      const res = await fetch(
-        subsStaff
-          ? "/api/admin/subs-store/chat/messages"
-          : isSubs
-            ? "/api/subs/chat/messages"
-            : "/api/chat/messages",
-        {
+      const url = subsStaff
+        ? "/api/admin/subs-store/chat/messages"
+        : isSubs
+          ? "/api/subs/chat/messages"
+          : "/api/chat/messages";
+      const listUrl = isSubs
+        ? `${url}?thread_id=${encodeURIComponent(sessionId)}`
+        : `/api/chat/messages?session_id=${encodeURIComponent(sessionId)}`;
+      const payload = isSubs
+        ? { thread_id: sessionId, content: text, reply_to_message_id: replyToMessageId ?? null }
+        : {
+            session_id: sessionId,
+            content: text,
+            attachment: attachment ?? null,
+            reply_to_message_id: replyToMessageId ?? null,
+          };
+
+      const recover = async (): Promise<ChatMessage | null> => {
+        try {
+          const listed = await fetchChat(listUrl);
+          const body = (await listed.json()) as { messages?: ChatMessage[] };
+          const needle = text.trim();
+          const mine = (body.messages ?? []).filter(
+            (m) =>
+              m.sender_id === currentUser.id &&
+              (m.content ?? "").trim() === needle &&
+              Date.now() - new Date(m.created_at).getTime() < 20_000,
+          );
+          return mine[mine.length - 1] ?? null;
+        } catch {
+          return null;
+        }
+      };
+
+      try {
+        const res = await fetchChat(url, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          credentials: "include",
-          body: JSON.stringify(
-            isSubs
-              ? { thread_id: sessionId, content: text, reply_to_message_id: replyToMessageId ?? null }
-              : {
-                  session_id: sessionId,
-                  content: text,
-                  attachment: attachment ?? null,
-                  reply_to_message_id: replyToMessageId ?? null,
-                },
-          ),
-        },
-      );
-      const data = (await res.json()) as {
-        error?: string;
-        message?: ChatMessage;
-        autoReply?: ChatMessage | null;
-      };
-      if (!res.ok) throw new Error(data.error ?? "Ошибка отправки");
-      return data;
+          body: JSON.stringify(payload),
+        });
+        const data = (await res.json()) as {
+          error?: string;
+          message?: ChatMessage;
+          autoReply?: ChatMessage | null;
+        };
+        if (!res.ok) throw new Error(data.error ?? "Ошибка отправки");
+        return data;
+      } catch (err) {
+        const recovered = await recover();
+        if (recovered) return { message: recovered, autoReply: null };
+        if (err instanceof Error && !isChatNetworkError(err) && !(err instanceof TypeError)) {
+          throw err;
+        }
+        throw chatNetworkError();
+      }
     },
-    [sessionId, siteSlug, viewerIsStaff],
+    [sessionId, siteSlug, viewerIsStaff, currentUser.id],
   );
 
   const handleSend = async (

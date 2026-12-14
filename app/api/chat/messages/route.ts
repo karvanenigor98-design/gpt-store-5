@@ -17,8 +17,11 @@ import { createClient } from "@/lib/supabase/server";
 import { alertStaffOnClientSupportMessage } from "@/lib/notifications/client-chat-alert";
 import { notifyCustomerAboutChatMessage } from "@/lib/telegram/notifications";
 import { getMessageLengthError, isBlankMessage } from "@/lib/chat/message-validation";
+import { deferWork } from "@/lib/runtime/defer-work";
 import type { ChatMessage } from "@/types";
 import type { Json } from "@/types/database";
+
+export const maxDuration = 20;
 
 type SessionAccessRow = {
   id: string;
@@ -274,62 +277,17 @@ export async function POST(req: NextRequest) {
 
   const textForNotify = isBlankMessage(content) ? body.attachment?.name || "вложение" : content;
   if (session.type === "operator" || session.type === "ai") {
-    const subsStoreChat =
-      session.site_id != null ? await isChatSessionForSubsStore(session.site_id) : false;
-    const siteSlug: "gpt-store" | "subs-store" = subsStoreChat ? "subs-store" : "gpt-store";
-
-    if (senderType === "client") {
-      await alertStaffOnClientSupportMessage({
-        siteSlug,
+    deferWork(
+      runChatMessageNotifications({
         sessionId,
-        clientUserId: session.user_id ?? user.id,
-        clientEmail: user.email ?? null,
-        messagePreview: textForNotify,
-      }).catch((err) => console.error("[chat/messages] staff alert:", err));
-    } else if ((senderType === "operator" || senderType === "admin") && session.user_id) {
-      const { count: unreadForCustomer } = await supabaseAdmin
-        .from("chat_messages")
-        .select("id", { count: "exact", head: true })
-        .eq("session_id", sessionId)
-        .in("sender_type", ["operator", "admin"])
-        .eq("is_read", false);
-
-      const { data: customerProfile } = await supabaseAdmin
-        .from("profiles")
-        .select("email")
-        .eq("id", session.user_id)
-        .maybeSingle();
-
-      const customerEmail = customerProfile?.email?.trim();
-      // Шлем письмо только когда у клиента есть непрочитанные сообщения от staff.
-      if (customerEmail && (unreadForCustomer ?? 0) > 0) {
-        if (canSendChatEmailNotification(`customer:${siteSlug}:${sessionId}`)) {
-          await notifyCustomerAboutChatMessage({
-            customerEmail,
-            customerUserId: session.user_id,
-            senderRoleLabel: senderType === "admin" ? "Администратор" : "Оператор",
-            messagePreview: textForNotify,
-            sessionId,
-            siteSlug,
-          }).catch(() => undefined);
-        }
-      }
-
-      if (subsStoreChat) {
-        void notifySubsStoreCustomerChatReply({
-          sessionId,
-          customerUserId: session.user_id,
-          messagePreview: textForNotify,
-        }).catch(() => undefined);
-      } else {
-        const { notifyGptCustomerChatReply } = await import("@/lib/notifications/gpt-customer-notifications");
-        void notifyGptCustomerChatReply({
-          sessionId,
-          customerUserId: session.user_id,
-          messagePreview: textForNotify,
-        }).catch(() => undefined);
-      }
-    }
+        siteId: session.site_id,
+        sessionUserId: session.user_id,
+        senderType,
+        senderUserId: user.id,
+        senderEmail: user.email ?? null,
+        textForNotify,
+      }),
+    );
   }
 
   return NextResponse.json({
@@ -337,6 +295,83 @@ export async function POST(req: NextRequest) {
     message: inserted as ChatMessage,
     autoReply: null,
   });
+}
+
+async function runChatMessageNotifications(params: {
+  sessionId: string;
+  siteId: string | null;
+  sessionUserId: string | null;
+  senderType: string;
+  senderUserId: string;
+  senderEmail: string | null;
+  textForNotify: string;
+}): Promise<void> {
+  const subsStoreChat =
+    params.siteId != null ? await isChatSessionForSubsStore(params.siteId) : false;
+  const siteSlug: "gpt-store" | "subs-store" = subsStoreChat ? "subs-store" : "gpt-store";
+
+  if (params.senderType === "client") {
+    await alertStaffOnClientSupportMessage({
+      siteSlug,
+      sessionId: params.sessionId,
+      clientUserId: params.sessionUserId ?? params.senderUserId,
+      clientEmail: params.senderEmail,
+      messagePreview: params.textForNotify,
+    }).catch((err) => console.error("[chat/messages] staff alert:", err));
+    return;
+  }
+
+  if (
+    (params.senderType !== "operator" && params.senderType !== "admin") ||
+    !params.sessionUserId
+  ) {
+    return;
+  }
+
+  const { count: unreadForCustomer } = await supabaseAdmin
+    .from("chat_messages")
+    .select("id", { count: "exact", head: true })
+    .eq("session_id", params.sessionId)
+    .in("sender_type", ["operator", "admin"])
+    .eq("is_read", false);
+
+  const { data: customerProfile } = await supabaseAdmin
+    .from("profiles")
+    .select("email")
+    .eq("id", params.sessionUserId)
+    .maybeSingle();
+
+  const customerEmail = customerProfile?.email?.trim();
+  if (customerEmail && (unreadForCustomer ?? 0) > 0) {
+    if (canSendChatEmailNotification(`customer:${siteSlug}:${params.sessionId}`)) {
+      await notifyCustomerAboutChatMessage({
+        customerEmail,
+        customerUserId: params.sessionUserId,
+        senderRoleLabel: params.senderType === "admin" ? "Администратор" : "Оператор",
+        messagePreview: params.textForNotify,
+        sessionId: params.sessionId,
+        siteSlug,
+      }).catch(() => undefined);
+    }
+  }
+
+  if (subsStoreChat) {
+    await notifySubsStoreCustomerChatReply({
+      sessionId: params.sessionId,
+      customerUserId: params.sessionUserId,
+      messagePreview: params.textForNotify,
+    }).catch(() => undefined);
+    return;
+  }
+
+  const { notifyGptCustomerChatReply } = await import(
+    "@/lib/notifications/gpt-customer-notifications"
+  );
+  await notifyGptCustomerChatReply({
+    sessionId: params.sessionId,
+    customerUserId: params.sessionUserId,
+    messagePreview: params.textForNotify,
+  }).catch(() => undefined);
 }
 
 export async function PATCH(req: NextRequest) {
