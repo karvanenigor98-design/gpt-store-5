@@ -5,6 +5,7 @@ import {
 } from "@/lib/payments/checkout-return-cookie";
 import { resolveCheckoutSiteSlug } from "@/lib/payments/resolve-checkout-site";
 import { createAdminClient } from "@/lib/supabase/server";
+import { createSubsStoreAdminClient } from "@/lib/supabase/subs-store-admin";
 
 const ORDER_QUERY_KEYS = [
   "order",
@@ -50,19 +51,46 @@ function pickOrderId(params: Record<string, string | string[] | undefined>): str
   return null;
 }
 
-async function resolveGptOrderIdFromPallyParam(raw: string): Promise<string | null> {
+async function resolveOrderFromPallyParam(
+  raw: string,
+): Promise<{ orderId: string; siteSlug: SiteSlug } | null> {
   const value = raw.trim();
-  if (UUID_RE.test(value)) return value;
-  if (!PALLY_ID_RE.test(value)) return null;
+  if (!value) return null;
 
   const admin = createAdminClient();
-  const { data } = await admin
+  if (UUID_RE.test(value)) {
+    const { data: gptById } = await admin.from("orders").select("id").eq("id", value).maybeSingle();
+    if (gptById?.id) return { orderId: gptById.id, siteSlug: "gpt-store" };
+
+    const subs = createSubsStoreAdminClient();
+    if (subs) {
+      const { data: subsById } = await subs.from("orders").select("id").eq("id", value).maybeSingle();
+      if (subsById?.id) return { orderId: subsById.id, siteSlug: "subs-store" };
+    }
+    return { orderId: value, siteSlug: "gpt-store" };
+  }
+
+  if (!PALLY_ID_RE.test(value)) return null;
+
+  const { data: gpt } = await admin
     .from("orders")
     .select("id")
     .or(`payment_id.eq.${value},pally_order_id.eq.${value}`)
     .limit(1)
     .maybeSingle();
-  return data?.id ?? null;
+  if (gpt?.id) return { orderId: gpt.id, siteSlug: "gpt-store" };
+
+  const subs = createSubsStoreAdminClient();
+  if (subs) {
+    const { data: sub } = await subs
+      .from("orders")
+      .select("id")
+      .or(`payment_external_id.eq.${value},pally_order_id.eq.${value}`)
+      .limit(1)
+      .maybeSingle();
+    if (sub?.id) return { orderId: sub.id, siteSlug: "subs-store" };
+  }
+  return null;
 }
 
 export async function resolveCheckoutSuccessContext(params: {
@@ -77,15 +105,16 @@ export async function resolveCheckoutSuccessContext(params: {
   orderid?: string;
   [key: string]: string | string[] | undefined;
 }): Promise<{ orderId: string | null; siteSlug: SiteSlug }> {
-  const siteSlug = await resolveCheckoutSiteSlug(flattenParam(params.site));
+  const hostSlug = await resolveCheckoutSiteSlug(flattenParam(params.site));
   const fromQuery = pickOrderId(params);
 
   if (fromQuery) {
-    if (siteSlug === "gpt-store") {
-      const mapped = await resolveGptOrderIdFromPallyParam(fromQuery);
-      return { orderId: mapped ?? (UUID_RE.test(fromQuery) ? fromQuery : null), siteSlug };
-    }
-    return { orderId: fromQuery, siteSlug };
+    const mapped = await resolveOrderFromPallyParam(fromQuery);
+    if (mapped) return mapped;
+    return {
+      orderId: UUID_RE.test(fromQuery) ? fromQuery : null,
+      siteSlug: hostSlug,
+    };
   }
 
   const { cookies } = await import("next/headers");
@@ -95,7 +124,7 @@ export async function resolveCheckoutSuccessContext(params: {
     return parsed;
   }
 
-  return { orderId: null, siteSlug };
+  return { orderId: null, siteSlug: hostSlug };
 }
 
 export { CHECKOUT_RETURN_COOKIE };

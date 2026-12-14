@@ -87,9 +87,11 @@ function amountCandidates(body: Record<string, unknown>): string[] {
 function shopIdCandidates(body: Record<string, unknown>, site: PallyStoreSlug): string[] {
   const fromBody = shopIdFromBody(body);
   const fromEnv = resolvePallyShopId(site);
+  const gptShop = resolvePallyShopId("gpt-store");
   const out = new Set<string>();
   if (fromBody) out.add(fromBody);
   if (fromEnv) out.add(fromEnv);
+  if (gptShop) out.add(gptShop);
   return [...out];
 }
 

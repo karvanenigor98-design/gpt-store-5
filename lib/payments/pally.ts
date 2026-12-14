@@ -35,12 +35,14 @@ function pallyApiUrlCandidates(): string[] {
 
 export type PallyStoreSlug = "gpt-store" | "subs-store";
 
-/** GPT: PALLY_SHOP_ID или PALLY_SHOP_ID_GPT. Spotify: PALLY_SHOP_ID_SUBS (fallback — PALLY_SHOP_ID). */
+/** GPT: PALLY_SHOP_ID / PALLY_SHOP_ID_GPT. Spotify: PALLY_SHOP_ID_SUBS, иначе GPT shop. */
 export function resolvePallyShopId(site: PallyStoreSlug = "gpt-store"): string {
   if (site === "subs-store") {
     return (
       process.env.PALLY_SHOP_ID_SUBS?.trim() ||
       process.env.PALLY_SHOP_ID_SPOTIFY?.trim() ||
+      process.env.PALLY_SHOP_ID?.trim() ||
+      process.env.PALLY_SHOP_ID_GPT?.trim() ||
       ""
     );
   }
@@ -49,6 +51,18 @@ export function resolvePallyShopId(site: PallyStoreSlug = "gpt-store"): string {
     process.env.PALLY_SHOP_ID_GPT?.trim() ||
     ""
   );
+}
+
+function resolveGptPallyShopId(): string {
+  return (
+    process.env.PALLY_SHOP_ID?.trim() ||
+    process.env.PALLY_SHOP_ID_GPT?.trim() ||
+    ""
+  );
+}
+
+function isPallyShopInactiveError(message: string | null): boolean {
+  return Boolean(message && /неактивн/i.test(message));
 }
 
 function getPallyConfig(site: PallyStoreSlug = "gpt-store") {
@@ -255,10 +269,7 @@ async function formatPallyError(
   const fieldErrors = extractPallyFieldErrors(data);
   if (fieldErrors) {
     if (/неактивн/i.test(fieldErrors)) {
-      return (
-        "Pally: магазин неактивен или указан неверный shop_id. " +
-        "Проверьте PALLY_SHOP_ID / PALLY_SHOP_ID_SUBS в Vercel (актуальные ID в кабинете Pally → Магазины)."
-      );
+      return "Pally: магазин неактивен.";
     }
     return `Pally: ${fieldErrors}`;
   }
@@ -294,57 +305,37 @@ async function postBillCreate(
   return { response, data, endpoint };
 }
 
-export async function createPallyPayment(
-  params: CreatePallyPaymentParams,
-): Promise<PallyPaymentResult> {
-  const site = params.site ?? "gpt-store";
-  const config = getPallyConfig(site);
-  if (!config.shopId || !config.secretKey) {
-    const shopHint =
-      site === "subs-store"
-        ? "PALLY_SHOP_ID_SUBS (Spotify) и PALLY_SECRET_KEY"
-        : "PALLY_SHOP_ID (GPT) и PALLY_SECRET_KEY";
-    throw new Error(`Pally не настроен: добавьте ${shopHint} в переменные окружения`);
-  }
-
-  const sign = buildSign(config.shopId, config.secretKey, params.orderId, params.amount);
-  const extractedBase = params.successUrl.replace(/\/checkout\/success.*$/, "");
-  const canonicalBase =
-    site === "subs-store" ? "https://spotify-store.ru" : "https://gptplus-store.ru";
-  const pallyBase =
-    /vercel\.app|localhost|127\.0\.0\.1/i.test(extractedBase) ||
-    (site === "gpt-store" && /www\.gptplus-store\.ru/i.test(extractedBase)) ||
-    (site === "subs-store" && /www\.spotify-store\.ru/i.test(extractedBase))
-      ? canonicalBase
-      : extractedBase || canonicalBase;
-  const urlCandidates = buildPallyBillUrlCandidates(pallyBase, site);
-  const billUrlSets: PallyBillUrlSet[] =
-    urlCandidates.length > 0
-      ? urlCandidates
-      : [
-          {
-            successUrl: params.successUrl,
-            failUrl: params.failUrl,
-            webhookUrl: params.webhookUrl,
-          },
-          {},
-        ];
-
+async function createPallyBillWithShop(params: {
+  shopId: string;
+  secretKey: string;
+  apiUrls: string[];
+  testMode: boolean;
+  site: PallyStoreSlug;
+  orderId: string;
+  amount: number;
+  description: string;
+  customerEmail?: string;
+  billUrlSets: PallyBillUrlSet[];
+}): Promise<
+  | { ok: true; result: PallyPaymentResult }
+  | { ok: false; lastApiError: string | null; networkErrors: string[] }
+> {
+  const sign = buildSign(params.shopId, params.secretKey, params.orderId, params.amount);
   const networkErrors: string[] = [];
   let lastApiError: string | null = null;
 
-  for (const urls of billUrlSets) {
+  for (const urls of params.billUrlSets) {
     const body: Record<string, unknown> = {
-      shop_id: config.shopId,
+      shop_id: params.shopId,
       order_id: params.orderId,
       amount: params.amount,
       currency: "RUB",
       desc: params.description,
       email: params.customerEmail,
       sign,
-      test: config.testMode ? 1 : 0,
-      site_slug: site,
-      site: site,
+      test: params.testMode ? 1 : 0,
+      site_slug: params.site,
+      site: params.site,
     };
     if (urls.successUrl) body.success_url = urls.successUrl;
     if (urls.failUrl) body.fail_url = urls.failUrl;
@@ -353,12 +344,12 @@ export async function createPallyPayment(
       body.result_url = urls.webhookUrl;
     }
 
-    for (const apiUrl of config.apiUrls) {
+    for (const apiUrl of params.apiUrls) {
       try {
         const { response, data } = await postBillCreate(
           apiUrl,
-          config.shopId,
-          config.secretKey,
+          params.shopId,
+          params.secretKey,
           body,
         );
 
@@ -386,11 +377,14 @@ export async function createPallyPayment(
             : null;
 
         return {
-          paymentId: String(
-            data.payment_id ?? data.id ?? nested?.payment_id ?? nested?.id ?? params.orderId,
-          ),
-          paymentUrl,
-          status: String(data.status ?? nested?.status ?? "pending"),
+          ok: true,
+          result: {
+            paymentId: String(
+              data.payment_id ?? data.id ?? nested?.payment_id ?? nested?.id ?? params.orderId,
+            ),
+            paymentUrl,
+            status: String(data.status ?? nested?.status ?? "pending"),
+          },
         };
       } catch (err) {
         const message = err instanceof Error ? err.message : String(err);
@@ -414,10 +408,88 @@ export async function createPallyPayment(
     }
   }
 
-  if (lastApiError) throw new Error(lastApiError);
+  return { ok: false, lastApiError, networkErrors };
+}
+
+function billUrlSetsForSite(
+  params: CreatePallyPaymentParams,
+  site: PallyStoreSlug,
+): PallyBillUrlSet[] {
+  const extractedBase = params.successUrl.replace(/\/checkout\/success.*$/, "");
+  const canonicalBase =
+    site === "subs-store" ? "https://spotify-store.ru" : "https://gptplus-store.ru";
+  const pallyBase =
+    /vercel\.app|localhost|127\.0\.0\.1/i.test(extractedBase) ||
+    (site === "gpt-store" && /www\.gptplus-store\.ru/i.test(extractedBase)) ||
+    (site === "subs-store" && /www\.spotify-store\.ru/i.test(extractedBase))
+      ? canonicalBase
+      : extractedBase || canonicalBase;
+  const urlCandidates = buildPallyBillUrlCandidates(pallyBase, site);
+  if (urlCandidates.length > 0) return urlCandidates;
+  return [
+    {
+      successUrl: params.successUrl,
+      failUrl: params.failUrl,
+      webhookUrl: params.webhookUrl,
+    },
+    {},
+  ];
+}
+
+export async function createPallyPayment(
+  params: CreatePallyPaymentParams,
+): Promise<PallyPaymentResult> {
+  const site = params.site ?? "gpt-store";
+  const config = getPallyConfig(site);
+  if (!config.shopId || !config.secretKey) {
+    const shopHint =
+      site === "subs-store"
+        ? "PALLY_SHOP_ID_SUBS (Spotify) и PALLY_SECRET_KEY"
+        : "PALLY_SHOP_ID (GPT) и PALLY_SECRET_KEY";
+    throw new Error(`Pally не настроен: добавьте ${shopHint} в переменные окружения`);
+  }
+
+  const primary = await createPallyBillWithShop({
+    shopId: config.shopId,
+    secretKey: config.secretKey,
+    apiUrls: config.apiUrls,
+    testMode: config.testMode,
+    site,
+    orderId: params.orderId,
+    amount: params.amount,
+    description: params.description,
+    customerEmail: params.customerEmail,
+    billUrlSets: billUrlSetsForSite(params, site),
+  });
+  if (primary.ok) return primary.result;
+
+  const gptShopId = resolveGptPallyShopId();
+  if (
+    site === "subs-store" &&
+    isPallyShopInactiveError(primary.lastApiError) &&
+    gptShopId &&
+    gptShopId !== config.shopId
+  ) {
+    const fallback = await createPallyBillWithShop({
+      shopId: gptShopId,
+      secretKey: config.secretKey,
+      apiUrls: config.apiUrls,
+      testMode: config.testMode,
+      site,
+      orderId: params.orderId,
+      amount: params.amount,
+      description: params.description,
+      customerEmail: params.customerEmail,
+      billUrlSets: buildPallyBillUrlCandidates("https://gptplus-store.ru", "gpt-store"),
+    });
+    if (fallback.ok) return fallback.result;
+    if (fallback.lastApiError) throw new Error(fallback.lastApiError);
+  }
+
+  if (primary.lastApiError) throw new Error(primary.lastApiError);
 
   throw new Error(
-    `Не удалось связаться с Pally (${networkErrors.join(" → ")}). ` +
+    `Не удалось связаться с Pally (${primary.networkErrors.join(" → ")}). ` +
       `В Vercel укажите PALLY_API_URL=${DEFAULT_PALLY_API_URL} (не api.pally.info).`,
   );
 }
@@ -453,7 +525,10 @@ export async function fetchPallyBillStatus(params: {
   amount: number;
 }): Promise<string | null> {
   const config = getPallyConfig(params.site);
-  if (!config.shopId || !config.secretKey) return null;
+  if (!config.secretKey) return null;
+
+  const shopIds = [...new Set([config.shopId, resolveGptPallyShopId()].filter(Boolean))];
+  if (shopIds.length === 0) return null;
 
   const amountCandidates = new Set<number>();
   if (params.amount > 0) {
@@ -461,26 +536,28 @@ export async function fetchPallyBillStatus(params: {
     amountCandidates.add(Math.round(params.amount * 100) / 100);
   }
 
-  for (const amount of amountCandidates) {
-    const sign = buildSign(config.shopId, config.secretKey, params.orderId, amount);
-    const payload = {
-      shop_id: config.shopId,
-      order_id: params.orderId,
-      amount,
-      sign,
-    };
+  for (const shopId of shopIds) {
+    for (const amount of amountCandidates) {
+      const sign = buildSign(shopId, config.secretKey, params.orderId, amount);
+      const payload = {
+        shop_id: shopId,
+        order_id: params.orderId,
+        amount,
+        sign,
+      };
 
-    for (const apiUrl of config.apiUrls) {
-      for (const path of ["/bill/status", "/bill/info"]) {
-        const { ok, data } = await postPallyJson(apiUrl, path, config.secretKey, payload);
-        if (!ok) continue;
-        const raw = String(data.status ?? data.payment_status ?? "").toLowerCase();
-        if (raw) return raw;
-        const nested =
-          data.data && typeof data.data === "object" && !Array.isArray(data.data)
-            ? (data.data as Record<string, unknown>)
-            : null;
-        if (nested?.status) return String(nested.status).toLowerCase();
+      for (const apiUrl of config.apiUrls) {
+        for (const path of ["/bill/status", "/bill/info"]) {
+          const { ok, data } = await postPallyJson(apiUrl, path, config.secretKey, payload);
+          if (!ok) continue;
+          const raw = String(data.status ?? data.payment_status ?? "").toLowerCase();
+          if (raw) return raw;
+          const nested =
+            data.data && typeof data.data === "object" && !Array.isArray(data.data)
+              ? (data.data as Record<string, unknown>)
+              : null;
+          if (nested?.status) return String(nested.status).toLowerCase();
+        }
       }
     }
   }
