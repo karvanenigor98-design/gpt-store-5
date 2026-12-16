@@ -13,9 +13,13 @@ import { gptBrowserPasswordGrant } from "@/lib/auth/gpt-browser-password-grant";
 import { resolvePostLoginPath } from "@/lib/auth/postLoginPath";
 import { tryCreateClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
+import { isSpotifyStoreHostname } from "@/lib/site-url";
 import type { UserRole } from "@/types/database";
 
 function detectSite(siteDirect: string, returnUrl: string): "subs-store" | "gpt-store" {
+  if (typeof window !== "undefined" && isSpotifyStoreHostname(window.location.hostname)) {
+    return "subs-store";
+  }
   if (siteDirect === "gpt-store") return "gpt-store";
   if (siteDirect === "subs-store") return "subs-store";
   if (

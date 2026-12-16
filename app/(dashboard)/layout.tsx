@@ -34,7 +34,7 @@ function dashboardLayoutError(message?: string) {
             "Обновите страницу или войдите заново. Если ошибка повторяется — напишите в поддержку."}
         </p>
         <Link
-          href="/login?site=gpt-store"
+          href="/login"
           className="mt-6 inline-block rounded-xl bg-[#10a37f] px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90"
         >
           На страницу входа

@@ -2,6 +2,7 @@ import { cookies, headers } from "next/headers";
 
 import { detectAuthSiteFromStrings } from "@/lib/auth/detectAuthSite";
 import type { SiteSlug } from "@/lib/auth/siteUiSession";
+import { isSpotifyStoreHostname } from "@/lib/site-url";
 
 function devPortFromHeaders(h: Headers): string | null {
   const host = h.get("host") ?? "";
@@ -29,6 +30,11 @@ export async function resolveCustomerSiteSlug(params: {
   if (siteParam === "subs-store" || siteParam === "gpt-store") {
     return siteParam;
   }
+
+  const host = (h.get("x-forwarded-host")?.split(",")[0]?.trim() || h.get("host") || "")
+    .split(":")[0]
+    .toLowerCase();
+  if (isSpotifyStoreHostname(host)) return "subs-store";
 
   const headerSite = h.get("x-site-slug")?.trim();
   if (headerSite === "subs-store" || headerSite === "gpt-store") {

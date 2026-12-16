@@ -449,6 +449,26 @@ export async function createPallyPayment(
     throw new Error(`Pally не настроен: добавьте ${shopHint} в переменные окружения`);
   }
 
+  const gptShopId = resolveGptPallyShopId();
+  if (site === "subs-store" && gptShopId) {
+    const viaGpt = await createPallyBillWithShop({
+      shopId: gptShopId,
+      secretKey: config.secretKey,
+      apiUrls: config.apiUrls,
+      testMode: config.testMode,
+      site,
+      orderId: params.orderId,
+      amount: params.amount,
+      description: params.description,
+      customerEmail: params.customerEmail,
+      billUrlSets: [{}, ...buildPallyBillUrlCandidates("https://gptplus-store.ru", "gpt-store")],
+    });
+    if (viaGpt.ok) return viaGpt.result;
+    if (viaGpt.lastApiError && !isPallyShopInactiveError(viaGpt.lastApiError)) {
+      throw new Error(viaGpt.lastApiError);
+    }
+  }
+
   const primary = await createPallyBillWithShop({
     shopId: config.shopId,
     secretKey: config.secretKey,
@@ -462,29 +482,6 @@ export async function createPallyPayment(
     billUrlSets: billUrlSetsForSite(params, site),
   });
   if (primary.ok) return primary.result;
-
-  const gptShopId = resolveGptPallyShopId();
-  if (
-    site === "subs-store" &&
-    isPallyShopInactiveError(primary.lastApiError) &&
-    gptShopId &&
-    gptShopId !== config.shopId
-  ) {
-    const fallback = await createPallyBillWithShop({
-      shopId: gptShopId,
-      secretKey: config.secretKey,
-      apiUrls: config.apiUrls,
-      testMode: config.testMode,
-      site,
-      orderId: params.orderId,
-      amount: params.amount,
-      description: params.description,
-      customerEmail: params.customerEmail,
-      billUrlSets: buildPallyBillUrlCandidates("https://gptplus-store.ru", "gpt-store"),
-    });
-    if (fallback.ok) return fallback.result;
-    if (fallback.lastApiError) throw new Error(fallback.lastApiError);
-  }
 
   if (primary.lastApiError) throw new Error(primary.lastApiError);
 

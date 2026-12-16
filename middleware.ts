@@ -143,7 +143,7 @@ function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   });
 }
 
-const AUTH_LOOKUP_MS = 1200;
+const AUTH_LOOKUP_MS = 4000;
 const MIDDLEWARE_ROLE_MS = 1500;
 
 /** Supabase SSR: refreshed auth cookies must survive NextResponse.redirect. */
@@ -306,6 +306,10 @@ export async function middleware(request: NextRequest) {
   }
 
   if (process.env.NODE_ENV === "production" && isSpotifyStoreHostname(host)) {
+    if (host === "www.spotify-store.ru") {
+      const apex = publicAbsoluteUrl(request, "spotify-store.ru", `${path}${request.nextUrl.search}`);
+      return NextResponse.redirect(apex, 308);
+    }
     if (path === "/" || isGptLandingAlias) {
       return NextResponse.redirect(publicAbsoluteUrl(request, host, "/spotify"));
     }
@@ -400,8 +404,20 @@ export async function middleware(request: NextRequest) {
     (path.startsWith("/dashboard") || path.startsWith("/cabinet")) &&
     gptLookup.timedOut &&
     gptCookiesPresent;
+  const subsCookiesPresent = requestHasSupabaseAuthCookie(incoming.cookies);
+  const subsAuthLookupPending =
+    !staffPath &&
+    guardedSiteSlug === "subs-store" &&
+    subsLookup.timedOut &&
+    subsCookiesPresent;
 
-  if (isProtected && !sessionUiActive && !staffAuthLookupPending && !gptAuthLookupPending) {
+  if (
+    isProtected &&
+    !sessionUiActive &&
+    !staffAuthLookupPending &&
+    !gptAuthLookupPending &&
+    !subsAuthLookupPending
+  ) {
     const fullPath = path + (invokeSearchStr || request.nextUrl.search || "");
     const loginSite = resolveAuthSiteContext({
       siteDirect: siteQuery,
@@ -435,16 +451,6 @@ export async function middleware(request: NextRequest) {
         Boolean(subsUser) && !isSiteUiLoggedOut("subs-store", incoming.cookies)
       : Boolean(gptUser) && !isSiteUiLoggedOut("gpt-store", incoming.cookies);
 
-    if (loggedInForThisSheet && siteForLogin === "subs-store") {
-      const returnUrl = request.nextUrl.searchParams.get("returnUrl");
-      const safeReturn =
-        returnUrl && returnUrl.startsWith("/") && !returnUrl.startsWith("//")
-          ? returnUrl
-          : "/dashboard?site=subs-store";
-      const target = resolvePostLoginPath(safeReturn, "client");
-      return redirectPreservingCookies(publicAbsoluteUrl(request, host, target), supabaseResponse);
-    }
-
     if (loggedInForThisSheet && siteForLogin !== "subs-store" && gptUser) {
       try {
         const fast = fastStaffRoleFromEmail(gptUser.email);
@@ -458,7 +464,11 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  if (gptUser && (path.startsWith("/dashboard") || path.startsWith("/cabinet"))) {
+  if (
+    gptUser &&
+    !isSpotifyStoreHostname(host) &&
+    (path.startsWith("/dashboard") || path.startsWith("/cabinet"))
+  ) {
     try {
       const fast = fastStaffRoleFromEmail(gptUser.email);
       const role = fast ?? (await withTimeout(resolveServerRole(gptUser), MIDDLEWARE_ROLE_MS));
