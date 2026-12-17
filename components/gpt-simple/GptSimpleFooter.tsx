@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Headphones, Shield, Zap } from "lucide-react";
+import { ArrowRight, Headphones, Shield, Zap } from "lucide-react";
 
 import { LandingAuthNavLink } from "@/components/landing/LandingAuthNavLink";
 import { getPublicSpotifySiteOrigin } from "@/lib/app-url";
@@ -17,17 +17,45 @@ export function GptSimpleFooter() {
 
   return (
     <footer className="border-t border-black/[0.06] bg-white">
-      <div className="mx-auto flex max-w-6xl justify-center px-4 py-5 md:px-6">
-        <a
-          href={spotifyHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center justify-center rounded-full bg-[#1DB954] px-6 py-2.5 text-sm font-bold tracking-wide text-black hover:bg-[#1ed760]"
-        >
-          SPOTIFY STORE
-        </a>
+      <div className="bg-[#0a0a0a] px-4 py-8 md:px-6 md:py-10">
+        <div className="mx-auto max-w-4xl">
+          <div
+            className="flex w-full flex-col items-start justify-between gap-5 rounded-2xl p-5 text-left sm:flex-row sm:items-center sm:p-6"
+            style={{
+              background: "rgba(255,255,255,0.04)",
+              border: "1px solid rgba(255,255,255,0.08)",
+            }}
+          >
+            <div className="flex items-center gap-4">
+              <div
+                className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl"
+                style={{ background: "rgba(29,185,84,0.12)", border: "1px solid rgba(29,185,84,0.35)" }}
+              >
+                <img src="/icons/spotify/icon.svg" alt="" width={32} height={32} className="h-8 w-8" />
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wide text-white/40">
+                  Наши проекты
+                </p>
+                <h3 className="font-heading text-lg font-bold text-white">Spotify Premium</h3>
+                <p className="text-sm text-white/50">
+                  Spotify Premium без иностранной карты: подключение в России, оплата в рублях и поддержка.
+                </p>
+              </div>
+            </div>
+            <a
+              href={spotifyHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#1DB954] px-5 py-2.5 text-sm font-semibold text-black transition-opacity hover:opacity-90 sm:w-auto"
+            >
+              Перейти в SPOTIFY STORE
+              <ArrowRight size={15} aria-hidden />
+            </a>
+          </div>
+        </div>
       </div>
-      <div className="mx-auto grid max-w-6xl gap-6 border-t border-black/[0.06] px-4 py-8 sm:grid-cols-3 md:px-6">
+      <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:grid-cols-3 md:px-6">
         {TRUST.map(({ Icon, title, text }) => (
           <div key={title} className="flex gap-3">
             <Icon className="mt-0.5 h-5 w-5 shrink-0 text-[#10a37f]" aria-hidden />
