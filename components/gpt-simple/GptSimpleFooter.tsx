@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Headphones, Shield, Zap } from "lucide-react";
 
 import { LandingAuthNavLink } from "@/components/landing/LandingAuthNavLink";
+import { getPublicSpotifySiteOrigin } from "@/lib/app-url";
 
 const TRUST = [
   { Icon: Shield, title: "Безопасные платежи", text: "Ваши данные под защитой." },
@@ -12,9 +13,21 @@ const TRUST = [
 ] as const;
 
 export function GptSimpleFooter() {
+  const spotifyHref = getPublicSpotifySiteOrigin();
+
   return (
     <footer className="border-t border-black/[0.06] bg-white">
-      <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:grid-cols-3 md:px-6">
+      <div className="mx-auto flex max-w-6xl justify-center px-4 py-5 md:px-6">
+        <a
+          href={spotifyHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center rounded-full bg-[#10a37f] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0e8f6e]"
+        >
+          Нужен Spotify Premium? SPOTIFY STORE
+        </a>
+      </div>
+      <div className="mx-auto grid max-w-6xl gap-6 border-t border-black/[0.06] px-4 py-8 sm:grid-cols-3 md:px-6">
         {TRUST.map(({ Icon, title, text }) => (
           <div key={title} className="flex gap-3">
             <Icon className="mt-0.5 h-5 w-5 shrink-0 text-[#10a37f]" aria-hidden />
