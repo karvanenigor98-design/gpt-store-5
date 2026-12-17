@@ -22,8 +22,8 @@ export function GptSimpleFooter() {
           <div
             className="flex w-full flex-col items-start justify-between gap-5 rounded-2xl p-5 text-left sm:flex-row sm:items-center sm:p-6"
             style={{
-              background: "rgba(255,255,255,0.04)",
-              border: "1px solid rgba(255,255,255,0.08)",
+              background: "#111111",
+              border: "1px solid rgba(255,255,255,0.12)",
             }}
           >
             <div className="flex items-center gap-4">
