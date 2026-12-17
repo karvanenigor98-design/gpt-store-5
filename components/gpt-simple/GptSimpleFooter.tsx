@@ -17,7 +17,7 @@ export function GptSimpleFooter() {
 
   return (
     <footer className="border-t border-black/[0.06] bg-white">
-      <div className="bg-[#0a0a0a] px-4 py-8 md:px-6 md:py-10">
+      <div className="bg-white px-4 py-8 md:px-6 md:py-10">
         <div className="mx-auto max-w-4xl">
           <div
             className="flex w-full flex-col items-start justify-between gap-5 rounded-2xl p-5 text-left sm:flex-row sm:items-center sm:p-6"
