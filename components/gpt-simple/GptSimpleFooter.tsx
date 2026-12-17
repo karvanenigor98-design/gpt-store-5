@@ -19,26 +19,17 @@ export function GptSimpleFooter() {
     <footer className="border-t border-black/[0.06] bg-white">
       <div className="bg-white px-4 py-8 md:px-6 md:py-10">
         <div className="mx-auto max-w-4xl">
-          <div
-            className="flex w-full flex-col items-start justify-between gap-5 rounded-2xl p-5 text-left sm:flex-row sm:items-center sm:p-6"
-            style={{
-              background: "#111111",
-              border: "1px solid rgba(255,255,255,0.12)",
-            }}
-          >
+          <div className="flex w-full flex-col items-start justify-between gap-5 rounded-2xl border-2 border-gray-200 bg-white p-5 text-left shadow-sm sm:flex-row sm:items-center sm:p-6">
             <div className="flex items-center gap-4">
-              <div
-                className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl"
-                style={{ background: "rgba(29,185,84,0.12)", border: "1px solid rgba(29,185,84,0.35)" }}
-              >
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#1DB954]/40 bg-[#1DB954]/10">
                 <img src="/icons/spotify/icon.svg" alt="" width={32} height={32} className="h-8 w-8" />
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-white/40">
+                <p className="text-xs font-semibold uppercase tracking-wide text-[#1DB954]">
                   Наши проекты
                 </p>
-                <h3 className="font-heading text-lg font-bold text-white">Spotify Premium</h3>
-                <p className="text-sm text-white/50">
+                <h3 className="font-heading text-lg font-bold text-gray-900">Spotify Premium</h3>
+                <p className="text-sm leading-relaxed text-gray-600">
                   Spotify Premium без иностранной карты: подключение в России, оплата в рублях и поддержка.
                 </p>
               </div>
@@ -47,7 +38,7 @@ export function GptSimpleFooter() {
               href={spotifyHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#1DB954] px-5 py-2.5 text-sm font-semibold text-black transition-opacity hover:opacity-90 sm:w-auto"
+              className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#1DB954] px-5 py-2.5 text-sm font-semibold text-black hover:bg-[#1ed760] sm:w-auto"
             >
               Перейти в SPOTIFY STORE
               <ArrowRight size={15} aria-hidden />
