@@ -22,9 +22,9 @@ export function GptSimpleFooter() {
           href={spotifyHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center rounded-full bg-[#10a37f] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0e8f6e]"
+          className="inline-flex items-center justify-center rounded-full bg-[#1DB954] px-6 py-2.5 text-sm font-bold tracking-wide text-black hover:bg-[#1ed760]"
         >
-          Нужен Spotify Premium? SPOTIFY STORE
+          SPOTIFY STORE
         </a>
       </div>
       <div className="mx-auto grid max-w-6xl gap-6 border-t border-black/[0.06] px-4 py-8 sm:grid-cols-3 md:px-6">
