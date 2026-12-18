@@ -13,7 +13,7 @@ import { YandexMetrika } from "@/components/analytics/YandexMetrika";
 import { PromoCapture } from "@/components/checkout/PromoCapture";
 import { ReferralCapture } from "@/components/referrals/ReferralCapture";
 import { CSS_LOAD_GUARD_SCRIPT, CSS_LOAD_GUARD_STYLE } from "@/lib/css-load-guard";
-import { isSpotifyStoreHostname } from "@/lib/site-url";
+import { isGptStoreHostname, isSpotifyStoreHostname } from "@/lib/site-url";
 import { headers } from "next/headers";
 import "./globals.css";
 
@@ -76,7 +76,7 @@ export default async function RootLayout({
   )
     .split(":")[0]
     .toLowerCase();
-  const isSpotify = isSpotifyStoreHostname(host);
+  const isSpotify = isSpotifyStoreHostname(host) && !isGptStoreHostname(host);
 
   return (
     <html
