@@ -142,7 +142,7 @@ export function SpotifyPricing() {
 
       <div className="relative z-10 mx-auto max-w-6xl">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
@@ -204,7 +204,7 @@ export function SpotifyPricing() {
         <AnimatePresence mode="wait">
           <motion.div
             key={`${activeTab}-desc`}
-            initial={{ opacity: 0, y: 8 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25 }}
@@ -238,7 +238,7 @@ export function SpotifyPricing() {
 
         {showTripleCompare && (
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.35 }}
@@ -313,7 +313,7 @@ export function SpotifyPricing() {
         <AnimatePresence mode="wait">
           <motion.div
             key={`${activeTab}-plans`}
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.35 }}
@@ -547,7 +547,7 @@ function PlanCard({
     <div className="flex flex-col">
       {mobileCompareBlock}
     <motion.article
-      initial={{ opacity: 0, y: 20 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.06, duration: 0.4 }}
       whileHover={isMobile ? undefined : { y: -4, transition: { duration: 0.2 } }}

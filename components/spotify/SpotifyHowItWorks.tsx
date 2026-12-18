@@ -19,7 +19,7 @@ export function SpotifyHowItWorks() {
     >
       <div className="mx-auto max-w-6xl">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
@@ -49,7 +49,7 @@ export function SpotifyHowItWorks() {
             return (
               <motion.article
                 key={`${step.title}-${index}`}
-                initial={{ opacity: 0, y: 24 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ delay: index * 0.1, duration: 0.6 }}

@@ -87,7 +87,7 @@ export function SpotifyReviewsRotator({ reviews, onFeaturedReview }: Props) {
       <AnimatePresence mode="wait">
         <motion.div
           key={batchKey}
-          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
           transition={

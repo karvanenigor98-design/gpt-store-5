@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Clock3, CreditCard, Shield, Star } from "lucide-react";
 import {
   SPOTIFY_ACCENT,
@@ -160,7 +160,6 @@ function TrustList({ compact = false }: { compact?: boolean }) {
 export function SpotifyHero() {
   const { hero } = useSpotifyLanding();
   const heroAb = useLandingHeroAb("subs-store");
-  const reduceMotion = useReducedMotion();
   const badge = heroAb === "h1" ? SPOTIFY_HERO_BADGE_NO_TIMING : SPOTIFY_HERO_BADGE_WITH_TIMING;
   const accentTitle =
     heroAb === "h1" ? SPOTIFY_HERO_ACCENT_WITH_TIMING : SPOTIFY_HERO_ACCENT_BASE;
@@ -185,7 +184,7 @@ export function SpotifyHero() {
 
       <div className="relative z-10 mx-auto grid w-full max-w-[72rem] grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-8 lg:gap-11">
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="text-left"
@@ -227,7 +226,7 @@ export function SpotifyHero() {
         </motion.div>
 
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="hidden h-full md:flex md:items-stretch"

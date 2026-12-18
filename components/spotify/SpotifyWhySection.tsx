@@ -14,7 +14,7 @@ export function SpotifyWhySection() {
     >
       <div className="mx-auto max-w-3xl">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
@@ -38,7 +38,7 @@ export function SpotifyWhySection() {
           {s.points.map((point, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 16 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ delay: index * 0.08, duration: 0.5 }}
@@ -62,7 +62,7 @@ export function SpotifyWhySection() {
         </div>
 
         <motion.p
-          initial={{ opacity: 0 }}
+          initial={false}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.5 }}
