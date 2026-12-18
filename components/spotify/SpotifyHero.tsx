@@ -201,12 +201,18 @@ export function SpotifyHero() {
             {badge}
           </div>
 
-          <h1 className="font-heading text-[1.5rem] font-bold leading-[1.08] tracking-tight min-[375px]:text-[1.7rem] md:text-4xl lg:text-5xl xl:text-[3.5rem]">
-            <span className="text-white">{hero.title} </span>
+          <h1
+            className="font-heading text-[1.5rem] font-bold leading-[1.08] tracking-tight min-[375px]:text-[1.7rem] md:text-4xl lg:text-5xl xl:text-[3.5rem]"
+            style={{ color: "#ffffff" }}
+          >
+            <span style={{ color: "#ffffff" }}>{hero.title} </span>
             <span style={{ color: SPOTIFY_ACCENT }}>{accentTitle}</span>
           </h1>
 
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/55 md:mt-4 md:text-base lg:text-lg">
+          <p
+            className="mt-3 max-w-2xl text-sm leading-relaxed text-white/55 md:mt-4 md:text-base lg:text-lg"
+            style={{ color: "rgba(255,255,255,0.55)" }}
+          >
             {hero.subtitle}
           </p>
 

@@ -7,6 +7,11 @@ export const CSS_LOAD_GUARD_STYLE = `
 html,body{margin:0;background:#e9f8f2;color:#111827;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
 body[data-site="subs-store"]{background:#0a0a0a!important;color:#fff!important}
 #spotify-landing{min-height:100vh;background:#0a0a0a;color:#fff}
+#spotify-landing header{position:sticky;top:0;z-index:50}
+#spotify-landing h1{font-size:clamp(1.5rem,4vw,3rem);font-weight:800;line-height:1.1;color:#fff;margin:12px 0}
+#spotify-landing h2{font-size:1.35rem;font-weight:700;color:#fff;margin:16px 0 8px}
+#spotify-landing p,#spotify-landing li{color:rgba(255,255,255,.7)}
+#spotify-landing a{color:#1DB954}
 #gpt-landing{min-height:100vh;background:#e9f8f2;color:#111827}
 #gpt-landing header{position:sticky;top:0;z-index:50;background:rgba(233,248,242,.95);border-bottom:1px solid rgba(0,0,0,.08)}
 #gpt-landing header>div{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px;max-width:72rem;margin:0 auto;padding:0 16px}
