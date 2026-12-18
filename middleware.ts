@@ -311,7 +311,9 @@ export async function middleware(request: NextRequest) {
       return NextResponse.redirect(apex, 308);
     }
     if (path === "/" || isGptLandingAlias) {
-      return NextResponse.redirect(publicAbsoluteUrl(request, host, "/spotify"));
+      const rewriteUrl = request.nextUrl.clone();
+      rewriteUrl.pathname = "/spotify";
+      return NextResponse.rewrite(rewriteUrl);
     }
   }
 

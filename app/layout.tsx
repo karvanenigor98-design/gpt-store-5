@@ -13,6 +13,8 @@ import { YandexMetrika } from "@/components/analytics/YandexMetrika";
 import { PromoCapture } from "@/components/checkout/PromoCapture";
 import { ReferralCapture } from "@/components/referrals/ReferralCapture";
 import { CSS_LOAD_GUARD_SCRIPT, CSS_LOAD_GUARD_STYLE } from "@/lib/css-load-guard";
+import { isSpotifyStoreHostname } from "@/lib/site-url";
+import { headers } from "next/headers";
 import "./globals.css";
 
 const unbounded = Unbounded({
@@ -61,11 +63,21 @@ export const metadata: Metadata = {
   ...(gptYandexVerification ? { verification: { yandex: gptYandexVerification } } : {}),
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const headerList = await headers();
+  const host = (
+    headerList.get("x-forwarded-host")?.split(",")[0]?.trim() ||
+    headerList.get("host") ||
+    ""
+  )
+    .split(":")[0]
+    .toLowerCase();
+  const isSpotify = isSpotifyStoreHostname(host);
+
   return (
     <html
       lang="ru"
@@ -78,7 +90,14 @@ export default function RootLayout({
         <GptStoreYandexMetrikaHead />
         <SubsStoreYandexMetrikaHead />
       </head>
-      <body className="min-h-screen bg-white font-sans text-foreground antialiased">
+      <body
+        data-site={isSpotify ? "subs-store" : "gpt-store"}
+        className={
+          isSpotify
+            ? "min-h-screen bg-[#0a0a0a] font-sans text-white antialiased"
+            : "min-h-screen bg-white font-sans text-foreground antialiased"
+        }
+      >
         <div
           id="css-fail-banner"
           role="alert"

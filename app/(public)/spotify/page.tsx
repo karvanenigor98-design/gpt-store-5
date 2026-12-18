@@ -32,8 +32,11 @@ export const revalidate = 120;
 export default async function SpotifyPage() {
   const payload = getStaticSpotifyLandingPayload();
   try {
-    const reviews = await getSpotifyPublicReviews(48);
-    if (reviews.length) payload.reviews = reviews;
+    const reviews = await Promise.race([
+      getSpotifyPublicReviews(48),
+      new Promise<null>((resolve) => setTimeout(() => resolve(null), 2500)),
+    ]);
+    if (reviews?.length) payload.reviews = reviews;
   } catch {
     /* keep empty → honest empty state */
   }
@@ -49,7 +52,11 @@ export default async function SpotifyPage() {
       />
       <SpotifyLandingProvider payload={payload}>
         <SpotifyStoreConfigAutoRefresh />
-        <div className="relative" style={{ background: "#0a0a0a", color: "#ffffff" }}>
+        <div
+          id="spotify-landing"
+          className="relative min-h-screen"
+          style={{ background: "#0a0a0a", color: "#ffffff" }}
+        >
           <SpotifyNav />
           <main className="overflow-x-hidden pb-20 pt-14 md:pb-0">
             <div className="relative z-[1] flex min-h-[calc(100svh-3.5rem)] flex-col">
