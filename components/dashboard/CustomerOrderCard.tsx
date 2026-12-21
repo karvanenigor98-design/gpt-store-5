@@ -65,38 +65,38 @@ export function CustomerOrderCard({
       id={`row-${order.id}`}
       className={cn(
         "scroll-mt-6 overflow-hidden rounded-2xl border shadow-sm transition-shadow",
-        isSubs ? "bg-[#161616]" : "bg-white",
+        "bg-white",
         isPrimary
           ? isSubs
-            ? "border-2 border-[#1DB954] shadow-[0_0_28px_rgba(29,185,84,0.35)] ring-2 ring-[#1DB954]/45 ring-offset-2 ring-offset-[#0a0a0a]"
+            ? "border-2 border-[#1DB954] shadow-[0_0_28px_rgba(29,185,84,0.18)] ring-2 ring-[#1DB954]/45 ring-offset-2 ring-offset-[#f7f7f5]"
             : "border-2 border-[#10a37f] shadow-[0_0_24px_rgba(16,163,127,0.28)] ring-2 ring-[#10a37f]/40 ring-offset-2 ring-offset-gray-50"
           : isSubs
-            ? "border border-white/10"
+            ? "border border-black/[0.07]"
             : "border border-black/[0.07]",
         isHighlighted &&
           !isPrimary &&
           (isSubs
-            ? "ring-2 ring-[#1DB954]/40 ring-offset-2 ring-offset-[#0a0a0a]"
+            ? "ring-2 ring-[#1DB954]/40 ring-offset-2 ring-offset-[#f7f7f5]"
             : "ring-2 ring-[#10a37f]/30 ring-offset-2 ring-offset-gray-50"),
       )}
     >
       <div
         className={cn(
           "flex items-center justify-between border-b px-5 py-4",
-          isSubs ? "border-white/10" : "border-gray-50",
+          "border-gray-50",
         )}
       >
         <div>
-          <p className={cn("text-sm font-bold", isSubs ? "text-white" : "text-gray-900")}>
+          <p className="text-sm font-bold text-gray-900">
             {getCustomerOrderProductLabel(order)}
           </p>
-          <p className={cn("mt-0.5 text-xs", isSubs ? "text-gray-500" : "text-gray-400")}>
+          <p className="mt-0.5 text-xs text-gray-400">
             {displayDateLabel}
           </p>
         </div>
         <div className="text-right">
           <OrderLiveStatusBadge status={liveStatus} siteSlug={siteSlug} statusStyles={statusStyles} />
-          <p className={cn("mt-1 text-sm font-bold", isSubs ? "text-white" : "text-gray-900")}>
+          <p className="mt-1 text-sm font-bold text-gray-900">
             {priceLabel}
           </p>
         </div>
@@ -104,7 +104,7 @@ export function CustomerOrderCard({
 
       <div className="space-y-3 px-5 py-4">
         {live.pollError ? (
-          <p className={cn("text-xs", isSubs ? "text-amber-400" : "text-amber-700")}>
+          <p className="text-xs text-amber-700">
             {live.pollError}
           </p>
         ) : null}
@@ -144,14 +144,14 @@ export function CustomerOrderCard({
           <div
             className={cn(
               "flex items-center justify-between rounded-xl border px-4 py-3",
-              isSubs ? "border-white/10 bg-[#111111]" : "border-gray-100 bg-gray-50",
+              "border-gray-100 bg-gray-50",
             )}
           >
             <div>
-              <p className={cn("text-xs font-semibold", isSubs ? "text-gray-200" : "text-gray-700")}>
+              <p className="text-xs font-semibold text-gray-700">
                 Оформить снова?
               </p>
-              <p className={cn("mt-0.5 text-[11px]", isSubs ? "text-gray-500" : "text-gray-400")}>
+              <p className="mt-0.5 text-[11px] text-gray-400">
                 Тот же тариф — один клик
               </p>
             </div>

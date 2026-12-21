@@ -574,7 +574,7 @@ export function ChatWindow({
     <div
       className={cn(
         "flex h-full min-h-0 min-w-0 flex-col overflow-x-hidden",
-        isSubs && "bg-[#111111]",
+        isSubs && "bg-white",
       )}
     >
       {!hideHeader && (
@@ -584,7 +584,7 @@ export function ChatWindow({
           isSubs
             ? headerPulse
               ? "border-[#1DB954]/40 bg-[#1DB954]/10"
-              : "border-white/10 bg-[#161616]"
+              : "border-gray-100 bg-white"
             : headerPulse
               ? "border-[#10a37f]/40 bg-[#10a37f]/8"
               : "border-gray-100 bg-white",
@@ -595,7 +595,7 @@ export function ChatWindow({
             "flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold transition-transform",
             viewerIsStaff
               ? isSubs
-                ? "bg-amber-500/20 text-amber-200"
+                ? "bg-amber-100 text-amber-800"
                 : "bg-amber-100 text-amber-800"
               : isSubs
                 ? "bg-[#1DB954]/20 text-[#1DB954]"
@@ -606,7 +606,7 @@ export function ChatWindow({
           {viewerIsStaff ? "К" : siteSlug === "subs-store" ? "S" : "G"}
         </div>
         <div className="min-w-0 flex-1">
-          <p className={cn("truncate text-sm font-semibold", isSubs ? "text-white" : "text-gray-900")}>
+          <p className="truncate text-sm font-semibold text-gray-900">
             {otherPartyName ??
               (viewerIsStaff ? "Клиент" : siteSlug === "subs-store" ? "SPOTIFY STORE — поддержка" : "GPT STORE — поддержка")}
           </p>
@@ -636,7 +636,7 @@ export function ChatWindow({
             </span>
           </div>
         </div>
-        <ChatExportMenu chatId={sessionId} siteSlug={siteSlug} isSubsDark={isSubs && !viewerIsStaff} />
+        <ChatExportMenu chatId={sessionId} siteSlug={siteSlug} isSubsDark={false} />
       </div>
       )}
 
@@ -646,7 +646,7 @@ export function ChatWindow({
         onScroll={updateScrollDownVisible}
         className={cn(
           "h-full space-y-4 overflow-y-auto p-3 sm:p-4",
-          isSubs ? "bg-[#0d0d0d]" : "bg-gray-50",
+          "bg-gray-50",
         )}
       >
         {loading && (
@@ -697,16 +697,16 @@ export function ChatWindow({
           grouped.map(({ date, messages: dayMsgs }) => (
             <div key={date} className="space-y-3">
               <div className="flex items-center gap-2">
-                <div className={cn("h-px flex-1", isSubs ? "bg-white/10" : "bg-gray-200")} />
+                <div className="h-px flex-1 bg-gray-200" />
                 <span
                   className={cn(
                     "px-2 text-xs",
-                    isSubs ? "bg-[#0d0d0d] text-gray-500" : "bg-gray-50 text-gray-400",
+                    "bg-gray-50 text-gray-400",
                   )}
                 >
                   {date}
                 </span>
-                <div className={cn("h-px flex-1", isSubs ? "bg-white/10" : "bg-gray-200")} />
+                <div className="h-px flex-1 bg-gray-200" />
               </div>
               {dayMsgs.map((msg) => (
                 <div key={msg.id} data-message-id={msg.id}>
@@ -777,12 +777,12 @@ export function ChatWindow({
       )}
       </div>
 
-      <div className={cn("sticky bottom-0 z-20", isSubs ? "bg-[#111111]" : "bg-white")}>
+      <div className="sticky bottom-0 z-20 bg-white">
         {!error && viewerIsStaff && !closed && (
           <div
             className={cn(
               "border-t px-3 pt-2",
-              isSubs ? "border-white/10 bg-[#111111]" : "border-gray-100 bg-white",
+              "border-gray-100 bg-white",
             )}
           >
             <div className="flex flex-wrap gap-1.5 pb-2 md:flex-nowrap md:overflow-x-auto">
@@ -820,7 +820,7 @@ export function ChatWindow({
           <div
             className={cn(
               "border-t px-3 pt-2",
-              isSubs ? "border-white/10 bg-[#111111]" : "border-gray-100 bg-white",
+              "border-gray-100 bg-white",
             )}
           >
             <div className="flex flex-wrap gap-1.5 pb-2 md:flex-nowrap md:overflow-x-auto md:[-ms-overflow-style:none] md:[scrollbar-width:none] md:[&::-webkit-scrollbar]:hidden">

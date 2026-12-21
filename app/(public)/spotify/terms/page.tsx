@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SpotifyFooter } from "@/components/spotify/SpotifyFooter";
+import { SpotifySimpleFooter } from "@/components/spotify-simple/SpotifySimpleFooter";
+import { SpotifySimpleNav } from "@/components/spotify-simple/SpotifySimpleNav";
 
 export const metadata: Metadata = {
   title: "Пользовательское соглашение — SPOTIFY STORE",
@@ -12,27 +13,14 @@ const ACCENT = "#1DB954";
 
 export default function SpotifyTermsPage() {
   return (
-    <div className="flex min-h-screen flex-col" style={{ background: "#0a0a0a", color: "#e5e5e5" }}>
-      <header
-        className="flex h-14 items-center border-b px-6"
-        style={{ borderColor: "rgba(255,255,255,0.07)", background: "rgba(10,10,10,0.95)" }}
-      >
-        <Link
-          href="/spotify"
-          className="font-heading text-sm font-semibold text-white transition-opacity hover:opacity-80"
-        >
-          SPOTIFY <span style={{ color: ACCENT }}>STORE</span>
-        </Link>
-      </header>
+    <div className="flex min-h-screen flex-col bg-[#f7f7f5] text-gray-900">
+      <SpotifySimpleNav />
 
-      <main className="mx-auto max-w-3xl flex-1 px-4 py-12">
-        <h1
-          className="font-heading text-3xl font-bold mb-8"
-          style={{ color: "#ffffff" }}
-        >
+      <main className="mx-auto max-w-3xl flex-1 px-4 pb-16 pt-20">
+        <h1 className="font-heading mb-8 text-3xl font-bold text-gray-900">
           Пользовательское соглашение
         </h1>
-        <p className="text-sm mb-8" style={{ color: "rgba(255,255,255,0.4)" }}>
+        <p className="mb-8 text-sm text-gray-500">
           SPOTIFY STORE · Актуальная версия
         </p>
 
@@ -45,27 +33,24 @@ export default function SpotifyTermsPage() {
           ═══════════════════════════════════════════════════════════
         */}
 
-        <div className="space-y-8" style={{ color: "rgba(255,255,255,0.75)" }}>
+        <div className="space-y-8 text-gray-700">
           <section>
-            <h2
-              className="font-heading text-xl font-semibold mb-3"
-              style={{ color: "#ffffff" }}
-            >
+            <h2 className="font-heading mb-3 text-xl font-semibold text-gray-900">
               1. Термины и определения
             </h2>
             <p>
-              <strong style={{ color: "#fff" }}>Сервис / Продавец</strong> — интернет-сайт и связанные с ним
+              <strong className="text-gray-900">Сервис / Продавец</strong> — интернет-сайт и связанные с ним
               процессы оформления заказа под брендом{" "}
               <strong style={{ color: ACCENT }}>SPOTIFY STORE</strong>.{" "}
-              <strong style={{ color: "#fff" }}>Пользователь</strong> — физическое лицо, оформившее заказ или
+              <strong className="text-gray-900">Пользователь</strong> — физическое лицо, оформившее заказ или
               использующее сайт.{" "}
-              <strong style={{ color: "#fff" }}>Услуга</strong> — комплекс действий по подключению или
+              <strong className="text-gray-900">Услуга</strong> — комплекс действий по подключению или
               продлению выбранного тарифа Spotify Premium на указанных в заказе условиях.
             </p>
           </section>
 
           <section>
-            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#ffffff" }}>
+            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#111827" }}>
               2. Предмет соглашения
             </h2>
             <p>
@@ -76,7 +61,7 @@ export default function SpotifyTermsPage() {
           </section>
 
           <section>
-            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#ffffff" }}>
+            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#111827" }}>
               3. Описание услуг
             </h2>
             <p>Сервис оказывает услуги посреднического и технического характера, в том числе:</p>
@@ -92,7 +77,7 @@ export default function SpotifyTermsPage() {
           </section>
 
           <section>
-            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#ffffff" }}>
+            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#111827" }}>
               4. Данные для активации
             </h2>
             <p>
@@ -108,20 +93,20 @@ export default function SpotifyTermsPage() {
           </section>
 
           <section>
-            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#ffffff" }}>
+            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#111827" }}>
               5. Сроки оказания услуги
             </h2>
             <p>
               Стандартный срок активации после подтверждения оплаты — до{" "}
-              <strong style={{ color: "#fff" }}>30 минут</strong>. В большинстве случаев активация
+              <strong className="text-gray-900">30 минут</strong>. В большинстве случаев активация
               выполняется в интервале{" "}
-              <strong style={{ color: "#fff" }}>5–15 минут</strong>. При высокой нагрузке срок может
+              <strong className="text-gray-900">5–15 минут</strong>. При высокой нагрузке срок может
               увеличиваться; поддержка уведомляет пользователя о статусе.
             </p>
           </section>
 
           <section>
-            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#ffffff" }}>
+            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#111827" }}>
               6. Порядок оформления заказа
             </h2>
             <ol className="mt-2 list-decimal pl-5 space-y-1">
@@ -133,7 +118,7 @@ export default function SpotifyTermsPage() {
           </section>
 
           <section>
-            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#ffffff" }}>
+            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#111827" }}>
               7. Оплата и цена
             </h2>
             <p>
@@ -144,7 +129,7 @@ export default function SpotifyTermsPage() {
           </section>
 
           <section>
-            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#ffffff" }}>
+            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#111827" }}>
               8. Возврат денежных средств
             </h2>
             <p>
@@ -156,7 +141,7 @@ export default function SpotifyTermsPage() {
           </section>
 
           <section>
-            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#ffffff" }}>
+            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#111827" }}>
               9. Гарантия
             </h2>
             <p>
@@ -167,7 +152,7 @@ export default function SpotifyTermsPage() {
           </section>
 
           <section>
-            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#ffffff" }}>
+            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#111827" }}>
               10. Обязанности пользователя
             </h2>
             <ul className="mt-2 list-disc pl-5 space-y-1">
@@ -179,7 +164,7 @@ export default function SpotifyTermsPage() {
           </section>
 
           <section>
-            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#ffffff" }}>
+            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#111827" }}>
               11. Персональные данные
             </h2>
             <p>
@@ -192,7 +177,7 @@ export default function SpotifyTermsPage() {
           </section>
 
           <section>
-            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#ffffff" }}>
+            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#111827" }}>
               12. Изменение условий
             </h2>
             <p>
@@ -203,7 +188,7 @@ export default function SpotifyTermsPage() {
           </section>
 
           <section>
-            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#ffffff" }}>
+            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#111827" }}>
               13. Контакты и поддержка
             </h2>
             <p>
@@ -225,7 +210,7 @@ export default function SpotifyTermsPage() {
             className="mt-8 rounded-xl border p-4 text-sm"
             style={{ borderColor: `${ACCENT}30`, background: `${ACCENT}08` }}
           >
-            <p style={{ color: "rgba(255,255,255,0.5)" }}>
+            <p className="text-gray-500">
               Актуальный юридический текст доступен по запросу в поддержке.
               Для замены этого placeholder-текста на официальный документ:
               скопируйте текст из{" "}
@@ -239,7 +224,7 @@ export default function SpotifyTermsPage() {
                 telegra.ph/Polzovatelskoe-soglashenie-12-10-36
               </a>{" "}
               и обновите файл{" "}
-              <code className="rounded px-1 text-xs" style={{ background: "rgba(255,255,255,0.08)" }}>
+              <code className="rounded bg-black/[0.06] px-1 text-xs">
                 app/(public)/spotify/terms/page.tsx
               </code>
               .
@@ -248,7 +233,7 @@ export default function SpotifyTermsPage() {
         </div>
       </main>
 
-      <SpotifyFooter />
+      <SpotifySimpleFooter />
     </div>
   );
 }

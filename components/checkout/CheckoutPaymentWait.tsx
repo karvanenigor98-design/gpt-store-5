@@ -86,7 +86,7 @@ export function CheckoutPaymentWait({ orderId, siteSlug }: Props) {
     <div
       className={cn(
         "w-full max-w-lg space-y-6 text-center",
-        isSubs && "rounded-2xl border border-white/10 bg-[#111111] px-6 py-8 text-gray-100",
+        isSubs && "rounded-2xl border border-black/[0.08] bg-white px-6 py-8 text-gray-900",
       )}
     >
       <div
@@ -105,10 +105,10 @@ export function CheckoutPaymentWait({ orderId, siteSlug }: Props) {
       </div>
 
       <div>
-        <h1 className={cn("font-heading text-2xl font-bold", isSubs ? "text-white" : "text-gray-900")}>
+        <h1 className="font-heading text-2xl font-bold text-gray-900">
           {paidLike ? "Оплата получена!" : redirecting ? "Переход на оплату…" : "Ожидаем оплату"}
         </h1>
-        <p className={cn("mt-2 text-sm", isSubs ? "text-gray-400" : "text-gray-500")}>
+        <p className="mt-2 text-sm text-gray-500">
           {paidLike
             ? "Перенаправляем в личный кабинет…"
             : redirecting
@@ -119,7 +119,7 @@ export function CheckoutPaymentWait({ orderId, siteSlug }: Props) {
 
       {!paidLike && redirectFailed ? (
         <div className="space-y-3">
-          <p className={cn("text-xs", isSubs ? "text-amber-200/90" : "text-amber-700")}>
+          <p className="text-xs text-amber-700">
             Не удалось автоматически открыть оплату. Нажмите кнопку ниже.
           </p>
           <button
@@ -135,7 +135,7 @@ export function CheckoutPaymentWait({ orderId, siteSlug }: Props) {
       ) : null}
 
       {!paidLike && redirecting ? (
-        <p className={cn("text-xs", isSubs ? "text-gray-500" : "text-gray-400")}>
+        <p className="text-xs text-gray-400">
           Проверяем статус оплаты…
         </p>
       ) : null}

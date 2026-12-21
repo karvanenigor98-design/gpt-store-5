@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { SpotifyReviewCard } from "@/components/spotify/SpotifyReviewCard";
-import { SpotifyFooter } from "@/components/spotify/SpotifyFooter";
-import { SpotifyNav } from "@/components/spotify/SpotifyNav";
+import { SpotifySimpleFooter } from "@/components/spotify-simple/SpotifySimpleFooter";
+import { SpotifySimpleNav } from "@/components/spotify-simple/SpotifySimpleNav";
 import { SpotifyLandingProvider } from "@/components/spotify/SpotifyLandingProvider";
 import { SPOTIFY_ACCENT } from "@/lib/content/spotify";
 import { getLandingNavSession } from "@/lib/auth/landing-nav-session";
@@ -41,21 +41,17 @@ export default async function SpotifyPublicReviewsPage({
 
   return (
     <SpotifyLandingProvider payload={payload}>
-      <div className="flex min-h-screen flex-col" style={{ background: "#0a0a0a" }}>
-        <SpotifyNav initialLoggedIn={navSession.loggedIn} />
+      <div className="flex min-h-screen flex-col bg-[#f7f7f5] text-gray-900">
+        <SpotifySimpleNav initialLoggedIn={navSession.loggedIn} />
 
         <main className="mx-auto w-full max-w-3xl flex-1 px-4 pb-16 pt-20 md:px-6">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <Link
-                href="/spotify#reviews"
-                className="text-sm transition-colors hover:text-white"
-                style={{ color: "rgba(255,255,255,0.45)" }}
-              >
+              <Link href="/spotify#reviews" className="text-sm text-gray-500 transition-colors hover:text-gray-900">
                 ← На лендинг
               </Link>
-              <h1 className="font-heading mt-3 text-3xl font-bold text-white">Отзывы клиентов</h1>
-              <p className="mt-2 text-sm" style={{ color: "rgba(255,255,255,0.5)" }}>
+              <h1 className="font-heading mt-3 text-3xl font-bold text-gray-900">Отзывы клиентов</h1>
+              <p className="mt-2 text-sm text-gray-600">
                 Здесь только опубликованные отзывы из модерации SPOTIFY STORE.
               </p>
             </div>
@@ -73,20 +69,13 @@ export default async function SpotifyPublicReviewsPage({
           </div>
 
           {filteredReviews.length === 0 && (
-            <div
-              className="rounded-2xl p-6 text-center text-sm"
-              style={{
-                background: "rgba(255,255,255,0.04)",
-                border: "1px solid rgba(255,255,255,0.08)",
-                color: "rgba(255,255,255,0.5)",
-              }}
-            >
+            <div className="rounded-2xl border border-black/[0.08] bg-white p-6 text-center text-sm text-gray-500">
               По этому профилю пока нет опубликованных отзывов.
             </div>
           )}
         </main>
 
-        <SpotifyFooter />
+        <SpotifySimpleFooter />
       </div>
     </SpotifyLandingProvider>
   );

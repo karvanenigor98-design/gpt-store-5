@@ -173,9 +173,7 @@ export function ResetPasswordForm({ callbackError, siteSlug = "gpt-store" }: Pro
     setDone(true);
   }
 
-  const errorClass = isSubsStore
-    ? "rounded-lg border border-red-700/40 bg-red-950/50 px-3 py-2 text-sm text-red-400"
-    : "rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-600";
+  const errorClass = "rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-600";
 
   if (done) {
     return (
@@ -186,17 +184,17 @@ export function ResetPasswordForm({ callbackError, siteSlug = "gpt-store" }: Pro
           background: `${accentColor}10`,
         }}
       >
-        <p className={cn("font-semibold mb-2", isSubsStore ? "text-white" : "text-gray-900")}>
+        <p className="font-semibold mb-2 text-gray-900">
           Письмо отправлено
         </p>
-        <p className={cn("text-sm", isSubsStore ? "text-gray-400" : "text-gray-500")}>
+        <p className="text-sm text-gray-500">
           Проверьте почту (и папку «Спам») и перейдите по ссылке для создания нового пароля.
         </p>
         {warning && (
-          <p className={cn("mt-3 text-xs", isSubsStore ? "text-amber-400" : "text-amber-700")}>{warning}</p>
+          <p className="mt-3 text-xs text-amber-700">{warning}</p>
         )}
         {devRecoveryLink && (
-          <p className={cn("mt-3 text-xs break-all", isSubsStore ? "text-gray-500" : "text-gray-600")}>
+          <p className="mt-3 text-xs break-all text-gray-600">
             Если письма нет — локальная ссылка:{" "}
             <a href={devRecoveryLink} className="underline" style={{ color: accentColor }}>
               открыть сброс пароля
@@ -226,7 +224,7 @@ export function ResetPasswordForm({ callbackError, siteSlug = "gpt-store" }: Pro
         />
       )}
       <div>
-        <label className={cn("block text-sm font-medium mb-1.5", isSubsStore ? "text-gray-300" : "text-gray-700")}>
+        <label className="block text-sm font-medium mb-1.5 text-gray-700">
           Email
         </label>
         <input
@@ -237,11 +235,7 @@ export function ResetPasswordForm({ callbackError, siteSlug = "gpt-store" }: Pro
             isSubsStore
               ? "focus:ring-2 focus:border-[#1DB954] focus:ring-[#1DB954]/30"
               : "focus:ring-2 focus:ring-[#10a37f]/30 focus:border-[#10a37f]",
-            errors.email
-              ? "border-red-400"
-              : isSubsStore
-                ? "border-white/[0.15] bg-white/[0.06] text-white placeholder:text-gray-500"
-                : "border-black/[0.12]"
+            errors.email ? "border-red-400" : "border-black/[0.12] bg-white text-gray-900"
           )}
           placeholder="you@example.com"
         />

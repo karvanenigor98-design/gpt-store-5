@@ -32,7 +32,7 @@ const SITE_META: Record<
 
 export function LandingReviewSubmitPanel({ siteSlug, embedded = false }: Props) {
   const meta = SITE_META[siteSlug];
-  const isDark = siteSlug === "subs-store";
+  const isDark = false;
 
   const [rating, setRating] = useState(5);
   const [authorName, setAuthorName] = useState("");

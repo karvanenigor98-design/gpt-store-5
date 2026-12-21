@@ -40,9 +40,7 @@ export function ClientNotificationsBar({ variant = "dropdown" }: { variant?: Var
         href={notificationsHref}
         className={cn(
           "relative inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-colors",
-          isSubs
-            ? "border-white/15 bg-white/5 text-gray-100 hover:bg-white/10"
-            : "border-gray-200 bg-gray-50 text-gray-800 hover:bg-gray-100",
+          "border-gray-200 bg-gray-50 text-gray-800 hover:bg-gray-100",
         )}
         aria-label={unread > 0 ? `Уведомления, ${unread} новых` : "Уведомления"}
       >
@@ -52,13 +50,11 @@ export function ClientNotificationsBar({ variant = "dropdown" }: { variant?: Var
     );
   }
 
-  const triggerClass = isSubs
-    ? "relative inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-sm font-medium text-gray-100 transition-colors hover:bg-white/10"
-    : "relative inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 text-sm font-medium text-gray-800 transition-colors hover:bg-gray-100";
+  const triggerClass =
+    "relative inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 text-sm font-medium text-gray-800 transition-colors hover:bg-gray-100";
 
-  const panelClass = isSubs
-    ? "absolute right-0 top-full z-50 mt-1 w-[min(100vw-2rem,400px)] rounded-xl border border-white/10 bg-[#141414] shadow-xl"
-    : "absolute right-0 top-full z-50 mt-1 w-[min(100vw-2rem,400px)] rounded-xl border border-gray-200 bg-white shadow-xl";
+  const panelClass =
+    "absolute right-0 top-full z-50 mt-1 w-[min(100vw-2rem,400px)] rounded-xl border border-gray-200 bg-white shadow-xl";
 
   return (
     <div ref={dropdownRef} className="relative flex items-center">

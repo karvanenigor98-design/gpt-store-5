@@ -105,8 +105,8 @@ export default async function DashboardChatPage({
     return (
       <div className="flex w-full flex-col md:-mx-6 md:-mb-6 md:w-[calc(100%+3rem)] lg:-mx-8 lg:-mb-8 lg:w-[calc(100%+4rem)]">
         <div className="flex min-h-[calc(100dvh-3.5rem)] w-full md:min-h-[calc(100dvh-3.5rem)]">
-          <div className="flex h-full min-h-[calc(100dvh-3.5rem)] w-full flex-col overflow-hidden rounded-xl border border-white/10 bg-[#111111] md:min-h-[calc(100dvh-3.5rem)]">
-            <div className="shrink-0 border-b border-white/10 p-3 sm:p-4">
+          <div className="flex h-full min-h-[calc(100dvh-3.5rem)] w-full flex-col overflow-hidden rounded-xl border border-gray-200 bg-white md:min-h-[calc(100dvh-3.5rem)]">
+            <div className="shrink-0 border-b border-gray-100 p-3 sm:p-4">
               <TokenSafetyBlock compact showSupportLink={false} variant="subs" />
             </div>
             <div className="min-h-0 flex-1">

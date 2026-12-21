@@ -387,7 +387,7 @@ function SupportPageContent() {
 
   return (
     <div
-      className={`flex h-screen w-full overflow-hidden ${isSubsStore ? "bg-[#0a0a0a]" : "bg-transparent"}`}
+      className={`flex h-screen w-full overflow-hidden ${isSubsStore ? "bg-[#f7f7f5]" : "bg-transparent"}`}
     >
       {sidebarOpen && (
         <div

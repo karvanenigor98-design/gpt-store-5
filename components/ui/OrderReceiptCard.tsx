@@ -65,7 +65,7 @@ export function OrderReceiptCard({
       className={cn(
         "overflow-hidden rounded-2xl border shadow-sm",
         isSubs
-          ? "border-[#1DB954]/25 bg-gradient-to-br from-[#1DB954]/10 to-[#111111]"
+          ? "border-[#1DB954]/25 bg-gradient-to-br from-[#1DB954]/10 to-white"
           : "border-[#10a37f]/20 bg-gradient-to-br from-[#10a37f]/[0.04] to-white",
       )}
     >
@@ -83,7 +83,7 @@ export function OrderReceiptCard({
           <CheckCircle2 size={20} className="text-white" />
         </div>
         <div className="flex-1 min-w-0">
-          <p className={cn("text-sm font-bold", isSubs ? "text-white" : "text-gray-900")}>
+          <p className="text-sm font-bold text-gray-900">
             Подписка активирована
           </p>
           <p className="mt-0.5 text-xs font-semibold" style={{ color: accent }}>
@@ -91,7 +91,7 @@ export function OrderReceiptCard({
           </p>
         </div>
         <div className="shrink-0 text-right">
-          <p className={cn("text-lg font-bold", isSubs ? "text-white" : "text-gray-900")}>
+          <p className="text-lg font-bold text-gray-900">
             {price.toLocaleString("ru")} ₽
           </p>
           <p className={cn("text-[10px] font-medium uppercase tracking-wide", isSubs ? "text-gray-500" : "text-gray-400")}>
@@ -107,7 +107,7 @@ export function OrderReceiptCard({
             <Calendar size={12} />
             Дата активации
           </div>
-          <span className={cn("font-semibold", isSubs ? "text-gray-200" : "text-gray-800")}>
+          <span className="font-semibold text-gray-800">
             {activatedDate}
           </span>
         </div>
@@ -118,7 +118,7 @@ export function OrderReceiptCard({
               <Calendar size={12} />
               Действует до
             </div>
-            <span className={cn("font-semibold", isSubs ? "text-gray-200" : "text-gray-800")}>
+            <span className="font-semibold text-gray-800">
               {expiresDate}
             </span>
           </div>
@@ -150,12 +150,12 @@ export function OrderReceiptCard({
         <div
           className={cn(
             "mt-1 flex items-start gap-2.5 rounded-xl border px-3.5 py-3",
-            isSubs ? "border-white/10 bg-[#1a1a1a]" : "border-black/[0.06] bg-white",
+            "border-black/[0.06] bg-white",
           )}
         >
           <Shield size={15} className="mt-0.5 shrink-0" style={{ color: accent }} />
           <div>
-            <p className={cn("mb-0.5 text-xs font-bold", isSubs ? "text-white" : "text-gray-800")}>
+            <p className="mb-0.5 text-xs font-bold text-gray-800">
               Гарантия 30 дней
             </p>
             <p className={cn("text-[11px] leading-relaxed", isSubs ? "text-gray-400" : "text-gray-500")}>
@@ -184,7 +184,7 @@ export function OrderReceiptCard({
           className={cn(
             "flex items-center justify-center gap-1.5 rounded-xl border py-2.5 text-xs font-medium transition-colors",
             isSubs
-              ? "border-white/10 text-gray-300 hover:bg-white/5"
+              ? "border-black/[0.08] text-gray-700 hover:bg-gray-50"
               : "border-black/[0.08] text-gray-600 hover:bg-gray-50",
           )}
         >

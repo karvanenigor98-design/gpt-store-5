@@ -16,13 +16,7 @@ export function SpotifyReviewCard({ review, showFooter = true }: Props) {
   const tgUrl = telegramProfileUrl(review.authorUsername, review.sourceUrl);
 
   return (
-    <article
-      className="flex h-full min-h-[12.5rem] flex-col rounded-2xl p-5"
-      style={{
-        background: "rgba(255,255,255,0.04)",
-        border: "1px solid rgba(255,255,255,0.08)",
-      }}
-    >
+    <article className="flex h-full min-h-[12.5rem] flex-col rounded-2xl border border-black/[0.07] bg-white p-5 shadow-sm">
       <header className="flex items-center gap-3">
         <div
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-white"
@@ -32,32 +26,21 @@ export function SpotifyReviewCard({ review, showFooter = true }: Props) {
         </div>
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <p className="text-sm font-semibold text-white">{displayName}</p>
+            <p className="text-sm font-semibold text-gray-900">{displayName}</p>
             {review.rating > 0 && (
               <span className="inline-flex text-base leading-none tracking-[0.24em] text-amber-400">
                 {"★".repeat(review.rating)}
               </span>
             )}
           </div>
-          {username && (
-            <p className="text-xs" style={{ color: "rgba(255,255,255,0.45)" }}>
-              @{username}
-            </p>
-          )}
-          <p className="text-xs" style={{ color: "rgba(255,255,255,0.4)" }}>
+          {username && <p className="text-xs text-gray-500">@{username}</p>}
+          <p className="text-xs text-gray-400">
             {[review.tariff, review.dateLabel].filter(Boolean).join(" · ")}
           </p>
         </div>
       </header>
 
-      <p
-        className="mt-3 line-clamp-5 flex-1 rounded-xl p-3 text-sm leading-relaxed"
-        style={{
-          background: "rgba(255,255,255,0.03)",
-          border: "1px solid rgba(255,255,255,0.06)",
-          color: "rgba(255,255,255,0.72)",
-        }}
-      >
+      <p className="mt-3 line-clamp-5 flex-1 rounded-xl border border-black/[0.06] bg-[#f7f7f5] p-3 text-sm leading-relaxed text-gray-700">
         {review.content}
       </p>
 
@@ -67,8 +50,7 @@ export function SpotifyReviewCard({ review, showFooter = true }: Props) {
             href={tgUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs font-medium transition-opacity hover:opacity-80"
-            style={{ color: "#1DB954" }}
+            className="text-xs font-medium text-[#1DB954] transition-opacity hover:opacity-80"
           >
             Профиль в Telegram
             {username ? ` · @${username}` : ""}

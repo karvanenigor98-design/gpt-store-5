@@ -45,36 +45,23 @@ export function AuthChrome({
 
   if (isSubsStore) {
     return (
-      <div className="flex min-h-screen flex-col" style={{ background: "#080808" }}>
-        <header
-          className="flex h-14 items-center border-b px-6"
-          style={{
-            borderColor: "rgba(255,255,255,0.08)",
-            background: "rgba(10,10,10,0.95)",
-          }}
-        >
+      <div className="flex min-h-screen flex-col bg-[#f7f7f5] text-gray-900">
+        <header className="flex h-14 items-center border-b border-black/[0.08] bg-white/75 px-6 backdrop-blur-md">
           <Link
             href="/spotify"
-            className="font-heading text-sm font-semibold text-white transition-opacity hover:opacity-80"
+            className="font-heading text-sm font-semibold text-gray-900 transition-colors hover:text-[#1DB954]"
           >
             SPOTIFY <span style={{ color: SPOTIFY_GREEN }}>STORE</span>
           </Link>
         </header>
 
         <main className="flex flex-1 items-center justify-center px-4 py-12">
-          <div
-            className="w-full max-w-md rounded-2xl border p-5 sm:p-6"
-            style={{
-              background: "#111111",
-              borderColor: "rgba(255,255,255,0.1)",
-              boxShadow: "0 16px 48px rgba(0,0,0,0.6)",
-            }}
-          >
+          <div className="w-full max-w-md rounded-2xl border border-black/[0.07] bg-white p-5 shadow-[0_12px_36px_rgba(15,23,42,0.08)] sm:p-6">
             {children}
           </div>
         </main>
 
-        <footer className="py-4 text-center text-xs" style={{ color: "rgba(255,255,255,0.25)" }}>
+        <footer className="py-4 text-center text-xs text-gray-500">
           © {new Date().getFullYear()} SPOTIFY STORE
         </footer>
       </div>

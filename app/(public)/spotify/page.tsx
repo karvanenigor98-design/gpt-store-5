@@ -41,7 +41,7 @@ export default async function SpotifyPage() {
       />
       <SpotifyLandingProvider payload={payload}>
         <SpotifyStoreConfigAutoRefresh />
-        <div id="spotify-landing" className="relative min-h-screen bg-[#e9f8f2] text-gray-900">
+        <div id="spotify-landing" className="relative min-h-screen bg-[#f7f7f5] text-gray-900">
           <SpotifySimpleNav />
           <main className="relative z-[1] overflow-x-hidden pb-20 pt-14 md:pb-8">
             <SpotifySimpleHero />

@@ -22,10 +22,10 @@ export default async function DashboardReviewsPage({
   return (
     <div className="mx-auto w-full max-w-2xl space-y-4">
       <div>
-        <h1 className={cn("font-heading text-2xl font-bold", isSubs ? "text-white" : "text-gray-900")}>
+        <h1 className="font-heading text-2xl font-bold text-gray-900">
           Отзывы
         </h1>
-        <p className={cn("mt-1 text-sm", isSubs ? "text-gray-400" : "text-gray-500")}>
+        <p className="mt-1 text-sm text-gray-500">
           Напишите отзыв о {site.brandName} — он сразу попадёт администратору. После одобрения появится на
           сайте.
         </p>

@@ -55,9 +55,9 @@ export function SpotifySimpleHero() {
   return (
     <section id="hero" className="relative overflow-hidden px-4 pb-4 pt-5 md:px-6 md:pb-5 md:pt-7">
       <div className="pointer-events-none absolute inset-0" aria-hidden>
-        <div className="absolute -left-24 top-8 h-72 w-72 rounded-[3rem] bg-[#c9f3e3] opacity-80" />
-        <div className="absolute right-[-4rem] top-[-2rem] h-80 w-[28rem] rotate-[-18deg] rounded-[4rem] bg-[#d7f6ea]" />
-        <div className="absolute bottom-8 left-[38%] h-40 w-56 rotate-12 rounded-[2.5rem] bg-[#c3eedd]/80" />
+        <div className="absolute -left-24 top-8 h-72 w-72 rounded-[3rem] bg-[#ecece8] opacity-90" />
+        <div className="absolute right-[-4rem] top-[-2rem] h-80 w-[28rem] rotate-[-18deg] rounded-[4rem] bg-[#e8eee9]" />
+        <div className="absolute bottom-8 left-[38%] h-40 w-56 rotate-12 rounded-[2.5rem] bg-[#ebebe7]/90" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl">
@@ -100,7 +100,7 @@ export function SpotifySimpleHero() {
               {GUIDE_PLANS.map((plan) => (
                 <div
                   key={plan.name}
-                  className="flex items-center justify-between gap-3 rounded-2xl border border-black/[0.07] bg-[#f6fbf8] px-3.5 py-2.5"
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-black/[0.07] bg-[#f7f7f5] px-3.5 py-2.5"
                 >
                   <p className="flex min-w-0 items-center gap-2 text-[15px] font-semibold leading-6 text-gray-900">
                     <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#1DB954]" aria-hidden />
@@ -121,7 +121,7 @@ export function SpotifySimpleHero() {
               </ul>
               <SpotifyMark />
             </div>
-            <div className="mt-5 flex items-center justify-between gap-4 rounded-[1.25rem] bg-[#f4faf7] px-4 py-3.5 md:mt-auto md:px-5">
+            <div className="mt-5 flex items-center justify-between gap-4 rounded-[1.25rem] bg-[#f7f7f5] px-4 py-3.5 md:mt-auto md:px-5">
               <div className="flex min-w-0 items-center gap-3">
                 <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white shadow-sm">
                   <Clock3 className="h-5 w-5 text-[#1DB954]" aria-hidden />

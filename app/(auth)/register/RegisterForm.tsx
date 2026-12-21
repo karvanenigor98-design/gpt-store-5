@@ -159,19 +159,13 @@ export function RegisterForm() {
     router.push(`/login?site=${siteSlug}&returnUrl=${encodeURIComponent(safeReturnUrl)}`);
   }
 
-  const labelClass = isSubsStore
-    ? "block text-sm font-medium mb-1.5 text-gray-300"
-    : "block text-sm font-medium text-gray-700 mb-1.5";
+  const labelClass = "block text-sm font-medium text-gray-700 mb-1.5";
 
   const inputClass = (hasError: boolean) =>
     cn(
       "w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-shadow",
       accentRing,
-      hasError
-        ? "border-red-500"
-        : isSubsStore
-          ? "border-white/[0.15] bg-white/[0.06] text-white placeholder:text-gray-500"
-          : "border-black/[0.12]"
+      hasError ? "border-red-500" : "border-black/[0.12] bg-white text-gray-900",
     );
 
   const termsHref = "/terms";
@@ -187,7 +181,7 @@ export function RegisterForm() {
           style={{
             borderColor: `${accentColor}40`,
             background: `${accentColor}12`,
-            color: isSubsStore ? "#a7f3c0" : "#0f766e",
+            color: isSubsStore ? "#15803d" : "#0f766e",
           }}
         >
           {checkoutMessage}
@@ -221,7 +215,7 @@ export function RegisterForm() {
             aria-label={showPass ? "Скрыть пароль" : "Показать пароль"}
             className={cn(
               "absolute inset-y-0 right-0 flex w-10 items-center justify-center rounded-r-xl transition-colors",
-              isSubsStore ? "text-gray-400 hover:text-gray-200" : "text-gray-500 hover:text-gray-800",
+              "text-gray-500 hover:text-gray-800",
             )}
           >
             {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -248,7 +242,7 @@ export function RegisterForm() {
 
       {serverError && (
         <p
-          className="rounded-lg bg-red-950/50 border border-red-700/40 px-3 py-2 text-sm text-red-400"
+          className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-600"
           dangerouslySetInnerHTML={{ __html: serverError }}
         />
       )}

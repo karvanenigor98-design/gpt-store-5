@@ -87,10 +87,10 @@ export default async function OrdersPage({
   const subsBackendMissing = isSubs && !isSubsStoreBackendConfigured();
 
   return (
-    <div className={cn("w-full max-w-none space-y-6", isSubs && "text-gray-100")}>
+    <div className="w-full max-w-none space-y-6">
       <HighlightScroll accent={isSubs ? "subs" : "gpt"} />
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className={cn("font-heading text-2xl font-bold", isSubs ? "text-white" : "text-gray-900")}>
+        <h1 className="font-heading text-2xl font-bold text-gray-900">
           {isSubs ? "Spotify — История заказов" : "История заказов"}
         </h1>
         <CheckoutNavButton
@@ -110,13 +110,13 @@ export default async function OrdersPage({
         <div
           className={cn(
             "rounded-2xl border px-5 py-4",
-            isSubs ? "border-red-500/30 bg-red-500/10" : "border-red-200 bg-red-50",
+            "border-red-200 bg-red-50",
           )}
         >
-          <p className={cn("text-sm font-bold", isSubs ? "text-white" : "text-gray-900")}>
+          <p className="text-sm font-bold text-gray-900">
             Не удалось загрузить заказы
           </p>
-          <p className={cn("mt-1 text-sm", isSubs ? "text-gray-400" : "text-gray-600")}>
+          <p className="mt-1 text-sm text-gray-600">
             Обновите страницу. Если ошибка повторяется — напишите в поддержку.
           </p>
           <Link
@@ -129,9 +129,9 @@ export default async function OrdersPage({
       ) : null}
 
       {subsBackendMissing ? (
-        <div className="rounded-2xl border border-red-500/30 bg-red-500/10 px-5 py-4">
-          <p className="text-sm font-bold text-white">Заказы временно недоступны</p>
-          <p className="mt-1 text-sm text-gray-400">
+        <div className="rounded-2xl border border-red-200 bg-red-50 px-5 py-4">
+          <p className="text-sm font-bold text-gray-900">Заказы временно недоступны</p>
+          <p className="mt-1 text-sm text-gray-600">
             На сервере не настроен доступ к базе Spotify STORE. Напишите в поддержку — мы откроем заказ вручную.
           </p>
           <Link href={chatHref} className="mt-3 inline-block text-sm font-semibold text-[#1DB954] underline">
@@ -144,13 +144,13 @@ export default async function OrdersPage({
         <div
           className={cn(
             "rounded-2xl border px-5 py-4",
-            isSubs ? "border-amber-500/30 bg-amber-500/10" : "border-amber-200 bg-amber-50",
+            "border-amber-200 bg-amber-50",
           )}
         >
-          <p className={cn("text-sm font-bold", isSubs ? "text-white" : "text-gray-900")}>
+          <p className="text-sm font-bold text-gray-900">
             Заказ не найден или относится к другому аккаунту
           </p>
-          <p className={cn("mt-1 text-sm", isSubs ? "text-gray-400" : "text-gray-600")}>
+          <p className="mt-1 text-sm text-gray-600">
             {isSubs
               ? "Войдите тем же email, что указывали при оформлении заказа на SPOTIFY STORE."
               : "Войдите тем же email, что указывали при оформлении заказа на GPT STORE."}

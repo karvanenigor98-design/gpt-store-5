@@ -43,11 +43,11 @@ export default async function ResetPasswordUpdatePage({ searchParams }: PageProp
   return (
     <div className="w-full max-w-sm">
       <h1
-        className={`mb-2 font-heading text-2xl font-bold ${isSubsStore ? "text-white" : "text-gray-900"}`}
+        className="mb-2 font-heading text-2xl font-bold text-gray-900"
       >
         Создайте новый пароль
       </h1>
-      <p className={`mb-8 text-sm ${isSubsStore ? "text-gray-400" : "text-gray-500"}`}>
+      <p className="mb-8 text-sm text-gray-500">
         После сохранения вы сразу попадёте в личный кабинет{" "}
         {isSubsStore ? <span style={{ color: "#1DB954" }}>SPOTIFY STORE</span> : "GPT STORE"}.
       </p>

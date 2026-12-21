@@ -68,15 +68,13 @@ export function ClientLoyaltyBlock({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
       className={
-        isSubs
-          ? "rounded-2xl border border-white/10 bg-[#161616] p-5 shadow-none"
-          : "rounded-2xl border border-black/[0.07] bg-white p-5 shadow-sm"
+        "rounded-2xl border border-black/[0.07] bg-white p-5 shadow-sm"
       }
     >
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <Award size={16} className={isSubs ? "text-[#1DB954]" : "text-[#10a37f]"} />
-          <h3 className={`text-sm font-semibold ${isSubs ? "text-gray-200" : "text-gray-700"}`}>
+          <h3 className="text-sm font-semibold text-gray-700">
             Ваш статус
           </h3>
         </div>
@@ -91,34 +89,30 @@ export function ClientLoyaltyBlock({
       <div className="grid grid-cols-2 gap-3 mb-4">
         <div
           className={
-            isSubs
-              ? "rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5"
-              : "rounded-xl bg-gray-50 border border-black/[0.05] px-3 py-2.5"
+            "rounded-xl border border-black/[0.05] bg-gray-50 px-3 py-2.5"
           }
         >
           <p
-            className={`text-[10px] uppercase tracking-wide font-medium mb-0.5 ${isSubs ? "text-gray-500" : "text-gray-400"}`}
+            className="mb-0.5 text-[10px] font-medium uppercase tracking-wide text-gray-400"
           >
             С нами
           </p>
-          <p className={`text-base font-bold ${isSubs ? "text-white" : "text-gray-900"}`}>{memberSince}</p>
+          <p className="text-base font-bold text-gray-900">{memberSince}</p>
         </div>
         <div
           className={
-            isSubs
-              ? "rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5"
-              : "rounded-xl bg-gray-50 border border-black/[0.05] px-3 py-2.5"
+            "rounded-xl border border-black/[0.05] bg-gray-50 px-3 py-2.5"
           }
         >
           <p
-            className={`text-[10px] uppercase tracking-wide font-medium mb-0.5 ${isSubs ? "text-gray-500" : "text-gray-400"}`}
+            className="mb-0.5 text-[10px] font-medium uppercase tracking-wide text-gray-400"
           >
             Заказов
           </p>
-          <p className={`text-base font-bold ${isSubs ? "text-white" : "text-gray-900"}`}>
+          <p className="text-base font-bold text-gray-900">
             {completedOrders}
             {totalOrders > completedOrders && (
-              <span className={`text-xs font-normal ${isSubs ? "text-gray-500" : "text-gray-400"}`}>
+              <span className="text-xs font-normal text-gray-400">
                 {" "}
                 / {totalOrders}
               </span>
@@ -141,7 +135,7 @@ export function ClientLoyaltyBlock({
             </span>
           </div>
           <div
-            className={`h-1.5 rounded-full overflow-hidden ${isSubs ? "bg-white/10" : "bg-gray-100"}`}
+            className="h-1.5 overflow-hidden rounded-full bg-gray-100"
           >
             <motion.div
               initial={{ width: 0 }}
@@ -161,13 +155,11 @@ export function ClientLoyaltyBlock({
       {isNextOrderBonus && (
         <div
           className={
-            isSubs
-              ? "flex items-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2.5 mb-3"
-              : "flex items-center gap-2 rounded-xl bg-amber-50 border border-amber-200/60 px-3 py-2.5 mb-3"
+            "mb-3 flex items-center gap-2 rounded-xl border border-amber-200/60 bg-amber-50 px-3 py-2.5"
           }
         >
           <Zap size={14} className={`shrink-0 ${isSubs ? "text-amber-400" : "text-amber-500"}`} />
-          <span className={`text-xs font-semibold ${isSubs ? "text-amber-200" : "text-amber-700"}`}>
+          <span className="text-xs font-semibold text-amber-700">
             Следующий заказ — каждый 5-й! Скидка 50 процентов
           </span>
         </div>
@@ -182,7 +174,7 @@ export function ClientLoyaltyBlock({
           }
         >
           <Gift size={14} className={`shrink-0 ${isSubs ? "text-[#1DB954]" : "text-[#10a37f]"}`} />
-          <span className={`text-xs font-medium ${isSubs ? "text-[#86efac]" : "text-[#10a37f]"}`}>
+          <span className={`text-xs font-medium ${isSubs ? "text-[#15803d]" : "text-[#10a37f]"}`}>
             Скидка {tier.discount}% на следующий заказ — напишите в чат при оформлении
           </span>
         </div>

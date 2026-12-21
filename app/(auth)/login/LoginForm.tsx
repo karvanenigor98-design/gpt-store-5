@@ -281,18 +281,9 @@ export function LoginForm() {
     accentRing
   );
 
-  const labelClass = isSubsStore
-    ? "block text-sm font-medium mb-1.5 text-gray-300"
-    : "block text-sm font-medium text-gray-700 mb-1.5";
+  const labelClass = "block text-sm font-medium text-gray-700 mb-1.5";
   const inputClass = (hasError: boolean) =>
-    cn(
-      inputBase,
-      hasError
-        ? "border-red-500"
-        : isSubsStore
-          ? "border-white/[0.15] bg-white/[0.06] text-white placeholder:text-gray-500"
-          : "border-black/[0.12]"
-    );
+    cn(inputBase, hasError ? "border-red-500" : "border-black/[0.12] bg-white text-gray-900");
 
   const resetHref = isSubsStore ? `/reset-password?site=${siteSlug}` : "/reset-password";
   const checkoutMessage = getCheckoutAuthMessage(effectiveReturnUrl);
@@ -311,7 +302,7 @@ export function LoginForm() {
           style={{
             borderColor: `${accentColor}40`,
             background: `${accentColor}12`,
-            color: isSubsStore ? "#a7f3c0" : "#0f766e",
+            color: isSubsStore ? "#15803d" : "#0f766e",
           }}
         >
           {checkoutMessage}
@@ -333,11 +324,7 @@ export function LoginForm() {
       <div>
         <div className="flex items-center justify-between mb-1.5">
           <label
-            className={
-              isSubsStore
-                ? "block text-sm font-medium text-gray-300"
-                : "block text-sm font-medium text-gray-700"
-            }
+            className="block text-sm font-medium text-gray-700"
           >
             Пароль
           </label>
@@ -364,9 +351,7 @@ export function LoginForm() {
             aria-label={showPass ? "Скрыть пароль" : "Показать пароль"}
             className={cn(
               "absolute inset-y-0 right-0 flex w-10 items-center justify-center rounded-r-xl transition-colors",
-              isSubsStore
-                ? "text-gray-400 hover:text-gray-200"
-                : "text-gray-500 hover:text-gray-800",
+              "text-gray-500 hover:text-gray-800",
               showPass && !isSubsStore && "text-gray-800",
             )}
             style={showPass && isSubsStore ? { color: accentColor } : undefined}
@@ -381,7 +366,7 @@ export function LoginForm() {
 
       {serverError && (
         <p
-          className="rounded-lg bg-red-950/50 border border-red-700/40 px-3 py-2 text-sm text-red-400"
+          className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-600"
           dangerouslySetInnerHTML={{ __html: serverError }}
         />
       )}
@@ -391,7 +376,7 @@ export function LoginForm() {
           style={{
             borderColor: `${accentColor}40`,
             background: `${accentColor}15`,
-            color: isSubsStore ? "#a7f3c0" : "#0f766e",
+            color: isSubsStore ? "#15803d" : "#0f766e",
           }}
         >
           {notice}
@@ -412,7 +397,7 @@ export function LoginForm() {
             : "Войти"}
       </button>
 
-      <p className={cn("text-center text-sm", isSubsStore ? "text-gray-400" : "text-gray-500")}>
+      <p className="text-center text-sm text-gray-500">
         Нет аккаунта?{" "}
         <a href={registerHref} className="hover:underline" style={{ color: accentColor }}>
           Зарегистрироваться

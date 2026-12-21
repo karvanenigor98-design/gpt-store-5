@@ -83,14 +83,12 @@ export function DashboardClient({
         transition={{ ...FU.transition, delay: 0 }}
         className={cn(
           "flex items-center justify-between rounded-2xl border p-5",
-          isSpotify
-            ? "border-white/10 bg-[#161616] shadow-none"
-            : "border-gray-100 bg-white shadow-sm"
+          "border-gray-100 bg-white shadow-sm"
         )}
       >
         <div>
-          <h1 className={cn("text-xl font-bold", isSpotify ? "text-white" : "text-gray-900")}>{greeting}</h1>
-          <p className={cn("mt-0.5 text-sm", isSpotify ? "text-gray-400" : "text-gray-500")}>{userEmail}</p>
+          <h1 className="text-xl font-bold text-gray-900">{greeting}</h1>
+          <p className="mt-0.5 text-sm text-gray-500">{userEmail}</p>
         </div>
         <div className="flex items-center gap-3">
           <CheckoutNavButton
@@ -132,8 +130,8 @@ export function DashboardClient({
           );
           const className = cn(
             "rounded-2xl border p-4 transition-colors",
-            isSpotify ? "border-white/10 bg-[#161616]" : "border-gray-100 bg-white shadow-sm",
-            card.href && (isSpotify ? "hover:bg-white/[0.04]" : "hover:bg-gray-50/80"),
+            "border-gray-100 bg-white shadow-sm",
+            card.href && "hover:bg-gray-50/80",
           );
           return card.href ? (
             <Link key={card.label} href={card.href} className={className}>

@@ -94,7 +94,7 @@ export default async function DashboardLayout({
   const site = getSiteBySlug(siteSlug);
   const isSubsShell = siteSlug === "subs-store";
   const isGptShell = siteSlug === "gpt-store";
-  const useDarkCabinetShell = isSubsShell;
+  const cabinetBg = isSubsShell ? "bg-[#f7f7f5]" : "bg-gray-50";
   const avatarColor = site.primaryColor;
   const fallbackLetter = site.logoLetter;
   const fallbackBrand = site.brandName;
@@ -109,7 +109,7 @@ export default async function DashboardLayout({
 
   return (
     <DashboardClientShell siteSlug={siteSlug}>
-    <div className={cn("flex min-h-screen", useDarkCabinetShell ? "bg-[#0a0a0a]" : "bg-gray-50")}>
+    <div className={cn("flex min-h-screen", cabinetBg)}>
       {/* Dark Sidebar */}
       <aside className="hidden w-60 flex-col bg-[#111827] md:flex">
         <div className="border-b border-white/10 px-4 py-5">
@@ -165,7 +165,7 @@ export default async function DashboardLayout({
           <header
             className={cn(
               "hidden h-14 items-center justify-end border-b px-6 md:flex",
-              isSubsShell ? "border-white/10 bg-[#111111]" : "border-gray-200 bg-white/75 backdrop-blur-md",
+              "border-gray-200 bg-white/75 backdrop-blur-md",
             )}
           >
             <Suspense fallback={null}>
@@ -179,7 +179,7 @@ export default async function DashboardLayout({
         <header
           className={cn(
             "flex h-14 items-center justify-between px-4 md:hidden",
-            useDarkCabinetShell ? "border-b border-white/10 bg-[#111111]" : "border-b border-gray-200 bg-white/75 backdrop-blur-md"
+            "border-b border-gray-200 bg-white/75 backdrop-blur-md"
           )}
         >
           <Suspense
@@ -187,7 +187,7 @@ export default async function DashboardLayout({
               <span
                 className={cn(
                   "font-heading text-sm font-semibold",
-                  useDarkCabinetShell ? "text-white" : "text-gray-900"
+                  "text-gray-900"
                 )}
               >
                 Кабинет
@@ -209,7 +209,7 @@ export default async function DashboardLayout({
         <main
           className={cn(
             "min-w-0 flex-1 overflow-y-auto p-4 pb-[calc(5rem+env(safe-area-inset-bottom))] md:p-6 md:pb-6 lg:p-8",
-            useDarkCabinetShell ? "bg-[#0a0a0a]" : "bg-gray-50",
+            cabinetBg,
           )}
         >
           <Suspense fallback={null}>

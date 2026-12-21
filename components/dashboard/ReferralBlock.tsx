@@ -51,7 +51,7 @@ export function ReferralBlock({ siteSlug, primaryColor = "#10a37f" }: Props) {
       <div
         className={cn(
           "rounded-2xl border p-5 text-sm",
-          isSpotify ? "border-white/10 bg-[#161616] text-gray-400" : "border-black/[0.07] bg-white text-gray-500",
+          "border-black/[0.07] bg-white text-gray-500",
         )}
       >
         Реферальная программа временно недоступна. Примените миграцию 012_referrals в Supabase.
@@ -65,12 +65,12 @@ export function ReferralBlock({ siteSlug, primaryColor = "#10a37f" }: Props) {
     <div
       className={cn(
         "rounded-2xl border p-5",
-        isSpotify ? "border-white/10 bg-[#161616]" : "border-black/[0.07] bg-white shadow-sm",
+        "border-black/[0.07] bg-white shadow-sm",
       )}
     >
       <div className="mb-4 flex items-center gap-2">
         <Gift size={16} style={{ color: primaryColor }} />
-        <h3 className={cn("text-sm font-semibold", isSpotify ? "text-gray-200" : "text-gray-800")}>
+        <h3 className="text-sm font-semibold text-gray-800">
           Пригласи друга — получите промокоды
         </h3>
       </div>
@@ -83,11 +83,11 @@ export function ReferralBlock({ siteSlug, primaryColor = "#10a37f" }: Props) {
       <div
         className={cn(
           "mb-3 flex flex-wrap items-center gap-2 rounded-xl border px-3 py-2.5",
-          isSpotify ? "border-white/10 bg-white/[0.04]" : "border-gray-100 bg-gray-50",
+          "border-gray-100 bg-gray-50",
         )}
       >
         <Link2 size={14} className="shrink-0 opacity-50" />
-        <code className={cn("min-w-0 flex-1 truncate text-xs", isSpotify ? "text-gray-300" : "text-gray-700")}>
+        <code className="min-w-0 flex-1 truncate text-xs text-gray-700">
           {data.referralLink}
         </code>
         <button
@@ -103,10 +103,10 @@ export function ReferralBlock({ siteSlug, primaryColor = "#10a37f" }: Props) {
 
       <div className="mb-3 flex items-center gap-2 text-xs">
         <Users size={13} className="opacity-50" />
-        <span className={isSpotify ? "text-gray-400" : "text-gray-500"}>
-          Приглашено друзей: <strong className={isSpotify ? "text-white" : "text-gray-900"}>{data.referredCount}</strong>
+        <span className="text-gray-500">
+          Приглашено друзей: <strong className="text-gray-900">{data.referredCount}</strong>
         </span>
-        <span className={isSpotify ? "text-gray-600" : "text-gray-300"}>·</span>
+        <span className="text-gray-300">·</span>
         <span className={isSpotify ? "text-gray-500" : "text-gray-500"}>
           Ваш код: <strong className="font-mono">{data.referralCode}</strong>
         </span>
@@ -119,7 +119,7 @@ export function ReferralBlock({ siteSlug, primaryColor = "#10a37f" }: Props) {
               key={`${r.role}-${r.code}`}
               className={cn(
                 "flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-xs",
-                isSpotify ? "bg-[#1DB954]/10 text-[#86efac]" : "bg-emerald-50 text-emerald-800",
+                isSpotify ? "bg-[#1DB954]/10 text-[#15803d]" : "bg-emerald-50 text-emerald-800",
               )}
             >
               <span>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SpotifyFooter } from "@/components/spotify/SpotifyFooter";
+import { SpotifySimpleFooter } from "@/components/spotify-simple/SpotifySimpleFooter";
+import { SpotifySimpleNav } from "@/components/spotify-simple/SpotifySimpleNav";
 
 export const metadata: Metadata = {
   title: "Политика конфиденциальности — SPOTIFY STORE",
@@ -12,27 +13,14 @@ const ACCENT = "#1DB954";
 
 export default function SpotifyPrivacyPage() {
   return (
-    <div className="flex min-h-screen flex-col" style={{ background: "#0a0a0a", color: "#e5e5e5" }}>
-      <header
-        className="flex h-14 items-center border-b px-6"
-        style={{ borderColor: "rgba(255,255,255,0.07)", background: "rgba(10,10,10,0.95)" }}
-      >
-        <Link
-          href="/spotify"
-          className="font-heading text-sm font-semibold text-white transition-opacity hover:opacity-80"
-        >
-          SPOTIFY <span style={{ color: ACCENT }}>STORE</span>
-        </Link>
-      </header>
+    <div className="flex min-h-screen flex-col bg-[#f7f7f5] text-gray-900">
+      <SpotifySimpleNav />
 
-      <main className="mx-auto max-w-3xl flex-1 px-4 py-12">
-        <h1
-          className="font-heading text-3xl font-bold mb-8"
-          style={{ color: "#ffffff" }}
-        >
+      <main className="mx-auto max-w-3xl flex-1 px-4 pb-16 pt-20">
+        <h1 className="font-heading mb-8 text-3xl font-bold text-gray-900">
           Политика конфиденциальности
         </h1>
-        <p className="text-sm mb-8" style={{ color: "rgba(255,255,255,0.4)" }}>
+        <p className="mb-8 text-sm text-gray-500">
           SPOTIFY STORE · Актуальная версия
         </p>
 
@@ -45,12 +33,9 @@ export default function SpotifyPrivacyPage() {
           ═══════════════════════════════════════════════════════════
         */}
 
-        <div className="space-y-8" style={{ color: "rgba(255,255,255,0.75)" }}>
+        <div className="space-y-8 text-gray-700">
           <section>
-            <h2
-              className="font-heading text-xl font-semibold mb-3"
-              style={{ color: "#ffffff" }}
-            >
+            <h2 className="font-heading mb-3 text-xl font-semibold text-gray-900">
               1. Общие положения
             </h2>
             <p>
@@ -62,7 +47,7 @@ export default function SpotifyPrivacyPage() {
           </section>
 
           <section>
-            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#ffffff" }}>
+            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#111827" }}>
               2. Какие данные собираются
             </h2>
             <ul className="mt-2 list-disc pl-5 space-y-1">
@@ -74,7 +59,7 @@ export default function SpotifyPrivacyPage() {
           </section>
 
           <section>
-            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#ffffff" }}>
+            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#111827" }}>
               3. Как используются данные
             </h2>
             <ul className="mt-2 list-disc pl-5 space-y-1">
@@ -91,7 +76,7 @@ export default function SpotifyPrivacyPage() {
           </section>
 
           <section>
-            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#ffffff" }}>
+            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#111827" }}>
               4. Хранение и защита данных
             </h2>
             <p>
@@ -103,7 +88,7 @@ export default function SpotifyPrivacyPage() {
           </section>
 
           <section>
-            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#ffffff" }}>
+            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#111827" }}>
               5. Передача данных третьим лицам
             </h2>
             <p>
@@ -114,7 +99,7 @@ export default function SpotifyPrivacyPage() {
           </section>
 
           <section>
-            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#ffffff" }}>
+            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#111827" }}>
               6. Cookies
             </h2>
             <p>
@@ -125,7 +110,7 @@ export default function SpotifyPrivacyPage() {
           </section>
 
           <section>
-            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#ffffff" }}>
+            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#111827" }}>
               7. Права пользователя
             </h2>
             <p>Пользователь вправе:</p>
@@ -137,7 +122,7 @@ export default function SpotifyPrivacyPage() {
           </section>
 
           <section>
-            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#ffffff" }}>
+            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#111827" }}>
               8. Изменение политики
             </h2>
             <p>
@@ -148,7 +133,7 @@ export default function SpotifyPrivacyPage() {
           </section>
 
           <section>
-            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#ffffff" }}>
+            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#111827" }}>
               9. Контакты
             </h2>
             <p>
@@ -167,7 +152,7 @@ export default function SpotifyPrivacyPage() {
           </section>
 
           <section>
-            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#ffffff" }}>
+            <h2 className="font-heading text-xl font-semibold mb-3" style={{ color: "#111827" }}>
               Платежи и платёжные провайдеры
             </h2>
             <p>
@@ -188,7 +173,7 @@ export default function SpotifyPrivacyPage() {
             className="mt-8 rounded-xl border p-4 text-sm"
             style={{ borderColor: `${ACCENT}30`, background: `${ACCENT}08` }}
           >
-            <p style={{ color: "rgba(255,255,255,0.5)" }}>
+            <p className="text-gray-500">
               Актуальный юридический текст доступен по запросу в поддержке.
               Для замены этого placeholder-текста на официальный документ:
               скопируйте текст из{" "}
@@ -202,7 +187,7 @@ export default function SpotifyPrivacyPage() {
                 telegra.ph/Politika-konfidencialnosti-12-10-46
               </a>{" "}
               и обновите файл{" "}
-              <code className="rounded px-1 text-xs" style={{ background: "rgba(255,255,255,0.08)" }}>
+              <code className="rounded bg-black/[0.06] px-1 text-xs">
                 app/(public)/spotify/privacy/page.tsx
               </code>
               .
@@ -211,7 +196,7 @@ export default function SpotifyPrivacyPage() {
         </div>
       </main>
 
-      <SpotifyFooter />
+      <SpotifySimpleFooter />
     </div>
   );
 }

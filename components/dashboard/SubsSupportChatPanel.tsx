@@ -58,14 +58,14 @@ export async function SubsSupportChatPanel({ user }: Props) {
   const roomStatus = threadMeta?.status === "closed" ? "closed" : "open";
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-[#111111]">
-      <div className="shrink-0 border-b border-white/10 px-4 py-3">
+    <div className="flex h-full min-h-0 flex-col bg-white">
+      <div className="shrink-0 border-b border-gray-100 px-4 py-3">
         <div className="flex items-center gap-3">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1DB954]/20 text-sm font-bold text-[#1DB954]">
             S
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold text-white">{site.brandName} — поддержка</p>
+            <p className="truncate text-sm font-semibold text-gray-900">{site.brandName} — поддержка</p>
             <div className="mt-0.5 flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-full bg-[#1DB954]" />
               <span className="text-xs text-gray-500">
@@ -75,7 +75,7 @@ export async function SubsSupportChatPanel({ user }: Props) {
           </div>
         </div>
       </div>
-      <div className="shrink-0 border-b border-white/10 p-3">
+      <div className="shrink-0 border-b border-gray-100 p-3">
         <TokenSafetyBlock compact showSupportLink={false} variant="subs" />
       </div>
       <div className="min-h-0 flex-1">

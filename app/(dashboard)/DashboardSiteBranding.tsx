@@ -26,9 +26,8 @@ export function DashboardSiteLogo({ defaultSiteSlug }: BrandingProps) {
 
 export function DashboardSiteHeaderTitle({ defaultSiteSlug }: BrandingProps) {
   const site = getSiteBySlug(defaultSiteSlug);
-  const isSubs = site.slug === "subs-store";
   return (
-    <span className={`font-heading text-sm font-semibold ${isSubs ? "text-white" : "text-gray-900"}`}>
+    <span className="font-heading text-sm font-semibold text-gray-900">
       {site.brandName}
     </span>
   );

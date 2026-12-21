@@ -114,7 +114,7 @@ export function OrderStatusTracker({
     <div
       className={cn(
         "rounded-2xl border p-6 shadow-sm",
-        isSubs ? "border-white/10 bg-[#111111]" : "border-black/[0.08] bg-white",
+        "border-black/[0.08] bg-white",
       )}
     >
       <h3
@@ -137,7 +137,7 @@ export function OrderStatusTracker({
                 <div
                   className={cn(
                     "h-0.5 flex-1",
-                    i === 0 ? "invisible" : isDone || isCurrent ? "" : isSubs ? "bg-white/15" : "bg-gray-200",
+                    i === 0 ? "invisible" : isDone || isCurrent ? "" : "bg-gray-200",
                   )}
                   style={
                     i !== 0 && (isDone || isCurrent) ? { backgroundColor: accent } : undefined
@@ -152,12 +152,12 @@ export function OrderStatusTracker({
                     !isDone &&
                       !isCurrent &&
                       (isSubs
-                        ? "border-white/20 bg-[#161616] text-gray-500"
+                        ? "border-gray-200 bg-white text-gray-300"
                         : "border-gray-200 bg-white text-gray-300"),
                     isCurrent &&
                       !isDone &&
                       (isSubs
-                        ? "bg-[#161616] text-[#1DB954]"
+                        ? "border-[#1DB954] bg-white text-[#1DB954]"
                         : "border-[#10a37f] bg-white text-[#10a37f]"),
                   )}
                   style={
@@ -179,7 +179,7 @@ export function OrderStatusTracker({
                 <div
                   className={cn(
                     "h-0.5 flex-1",
-                    i === STEPS.length - 1 ? "invisible" : isDone ? "" : isSubs ? "bg-white/15" : "bg-gray-200",
+                    i === STEPS.length - 1 ? "invisible" : isDone ? "" : "bg-gray-200",
                   )}
                   style={i !== STEPS.length - 1 && isDone ? { backgroundColor: accent } : undefined}
                 />
@@ -189,7 +189,7 @@ export function OrderStatusTracker({
                   className={cn(
                     "text-xs font-semibold",
                     isCurrent && (isSubs ? "text-[#1DB954]" : "text-[#10a37f]"),
-                    isDone && (isSubs ? "text-gray-200" : "text-gray-700"),
+                    isDone && "text-gray-700",
                     !isCurrent && !isDone && "text-gray-400",
                   )}
                 >
@@ -225,11 +225,11 @@ export function OrderStatusTracker({
                   !isDone &&
                     !isCurrent &&
                     (isSubs
-                      ? "border-white/20 bg-[#161616] text-gray-500"
+                      ? "border-gray-200 bg-white text-gray-300"
                       : "border-gray-200 bg-white text-gray-300"),
                   isCurrent &&
                     !isDone &&
-                    (isSubs ? "bg-[#161616]" : "border-[#10a37f] bg-white text-[#10a37f]"),
+                    (isSubs ? "border-[#1DB954] bg-white text-[#1DB954]" : "border-[#10a37f] bg-white text-[#10a37f]"),
                 )}
                 style={
                   isDone
@@ -250,7 +250,7 @@ export function OrderStatusTracker({
                   className={cn(
                     "text-sm font-semibold",
                     isCurrent && (isSubs ? "text-[#1DB954]" : "text-[#10a37f]"),
-                    isDone && (isSubs ? "text-gray-200" : "text-gray-700"),
+                    isDone && "text-gray-700",
                     !isCurrent && !isDone && "text-gray-400",
                   )}
                 >

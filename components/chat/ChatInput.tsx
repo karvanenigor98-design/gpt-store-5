@@ -118,7 +118,7 @@ export function ChatInput({
     <div
       className={cn(
         "space-y-2 border-t p-3",
-        isSubs ? "border-white/10 bg-[#111111]" : "border-gray-100 bg-white",
+        "border-gray-100 bg-white",
       )}
     >
       {preview && (
@@ -136,7 +136,7 @@ export function ChatInput({
               <span className="text-xs">📎</span>
             </div>
           )}
-          <span className={cn("flex-1 truncate text-sm", isSubs ? "text-gray-200" : "text-gray-700")}>
+          <span className="flex-1 truncate text-sm text-gray-700">
             {preview.name}
           </span>
           <button
@@ -155,10 +155,10 @@ export function ChatInput({
           style={{ borderColor: `${accent}4d`, backgroundColor: `${accent}12` }}
         >
           <div className="min-w-0 flex-1">
-            <p className={cn("text-xs font-semibold", isSubs ? "text-gray-200" : "text-gray-700")}>
+            <p className="text-xs font-semibold text-gray-700">
               Ответ: {replyTo.author}
             </p>
-            <p className={cn("truncate text-xs", isSubs ? "text-gray-400" : "text-gray-500")}>
+            <p className="truncate text-xs text-gray-500">
               {replyTo.content}
             </p>
           </div>
@@ -182,9 +182,7 @@ export function ChatInput({
           disabled={disabled || uploading}
           className={cn(
             "flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl transition-colors disabled:opacity-40",
-            isSubs
-              ? "bg-white/10 text-gray-300 hover:bg-white/15"
-              : "bg-gray-100 text-gray-500 hover:bg-gray-200",
+            "bg-gray-100 text-gray-500 hover:bg-gray-200",
           )}
           title="Прикрепить файл"
         >
@@ -222,7 +220,7 @@ export function ChatInput({
             className={cn(
               "max-h-32 w-full min-h-[38px] resize-none overflow-y-auto rounded-xl border px-3 py-2 text-sm transition-colors focus:outline-none focus:ring-2 disabled:opacity-50",
               isSubs
-                ? "border-white/10 bg-[#161616] text-gray-100 placeholder-gray-500 focus:border-[#1DB954] focus:ring-[#1DB954]/25"
+                ? "border-gray-200 bg-gray-50 text-gray-800 placeholder-gray-400 focus:border-[#1DB954] focus:bg-white focus:ring-[#1DB954]/20"
                 : "border-gray-200 bg-gray-50 text-gray-800 placeholder-gray-400 focus:border-[#10a37f] focus:bg-white focus:ring-[#10a37f]/20",
             )}
             onInput={(e) => {

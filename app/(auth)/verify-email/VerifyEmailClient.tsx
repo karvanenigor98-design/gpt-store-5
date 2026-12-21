@@ -291,8 +291,8 @@ export function VerifyEmailClient() {
 
   const iconBg = isSubsStore ? `${SPOTIFY_GREEN}18` : "rgba(16,163,127,0.1)";
   const spinnerColor = isSubsStore ? SPOTIFY_GREEN : "#10a37f";
-  const headingClass = isSubsStore ? "text-white" : "text-gray-900";
-  const subTextClass = isSubsStore ? "text-gray-400" : "text-gray-500";
+  const headingClass = "text-gray-900";
+  const subTextClass = "text-gray-500";
   const loginHref = `/login?site=${siteSlug}&returnUrl=${encodeURIComponent(postLoginTarget)}`;
   const supportHref = "/support";
 
@@ -349,7 +349,7 @@ export function VerifyEmailClient() {
             : "Проверьте почту"}
       </h1>
       {resolvedError && (
-        <div className={`mb-4 space-y-3 rounded-lg border px-3 py-2 text-sm ${isSubsStore ? "border-red-700/40 bg-red-950/50 text-red-400" : "border-red-200 bg-red-50 text-red-700"}`}>
+        <div className="mb-4 space-y-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
           <p>{errorBannerText(resolvedError)}</p>
           {(resolvedError === "used" || resolvedError === "callback") && (
             <a
@@ -369,14 +369,14 @@ export function VerifyEmailClient() {
       {showJustSent && (
         <p
           className="mb-3 rounded-lg border px-3 py-2 text-sm"
-          style={{ borderColor: `${accentColor}40`, background: `${accentColor}15`, color: isSubsStore ? "#a7f3c0" : "#0f766e" }}
+          style={{ borderColor: `${accentColor}40`, background: `${accentColor}15`, color: isSubsStore ? "#15803d" : "#0f766e" }}
         >
           Письмо отправлено
         </p>
       )}
       {showDeliveryPending && !showJustSent && (
         <p
-          className={`mb-3 rounded-lg border px-3 py-2 text-sm ${isSubsStore ? "border-amber-700/40 bg-amber-950/40 text-amber-300" : "border-amber-200 bg-amber-50 text-amber-900"}`}
+          className="mb-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900"
         >
           Мы создали аккаунт. Письмо может прийти с небольшой задержкой — проверьте «Спам». Если через 1–2 минуты письма нет, нажмите «Отправить повторно».
         </p>
@@ -403,32 +403,32 @@ export function VerifyEmailClient() {
       </p>
       {email ? (
         <div className="mb-6 space-y-3 text-left">
-          <p className={`text-xs break-all ${isSubsStore ? "text-gray-500" : "text-gray-400"}`}>
+          <p className="text-xs break-all text-gray-500">
             Отправлено на: {email}
           </p>
           {resendPhase === "sending" && (
             <p className={`text-xs ${subTextClass}`}>Письмо отправляется…</p>
           )}
           {resendPhase === "sent" && (
-            <p className="text-xs" style={{ color: isSubsStore ? "#a7f3c0" : "#0f766e" }}>
+            <p className="text-xs" style={{ color: isSubsStore ? "#15803d" : "#0f766e" }}>
               Письмо отправлено повторно
             </p>
           )}
           {resendPhase === "error" && resendError && (
-            <p className={`text-xs ${isSubsStore ? "text-red-400" : "text-red-600"}`}>{resendError}</p>
+            <p className="text-xs text-red-600">{resendError}</p>
           )}
           <button
             type="button"
             disabled={resendIn > 0 || resendPhase === "sending"}
             onClick={() => void handleResend()}
-            className={`flex w-full items-center justify-center gap-2 rounded-xl border py-2.5 text-sm font-medium transition-opacity disabled:opacity-50 ${isSubsStore ? "border-white/[0.15] text-gray-300 hover:bg-white/[0.06]" : "border-black/[0.12] text-gray-800 hover:bg-gray-50"}`}
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-black/[0.12] py-2.5 text-sm font-medium text-gray-800 transition-opacity hover:bg-gray-50 disabled:opacity-50"
           >
             {resendPhase === "sending" && <Loader2 size={15} className="animate-spin" />}
             {resendIn > 0 ? `Отправить повторно через ${resendIn} с` : "Отправить повторно"}
           </button>
         </div>
       ) : (
-        <p className={`mb-6 text-xs ${isSubsStore ? "text-amber-400" : "text-amber-800"}`}>
+        <p className="mb-6 text-xs text-amber-800">
           Не указан email. Вернитесь к{" "}
           <a href={`/register?site=${siteSlug}`} className="hover:underline" style={{ color: accentColor }}>
             регистрации
@@ -442,7 +442,7 @@ export function VerifyEmailClient() {
       <div className="flex flex-col gap-2 text-sm">
         <a
           href={loginHref}
-          className={`rounded-xl border py-2.5 font-medium transition-opacity hover:opacity-90 ${isSubsStore ? "border-white/[0.15] text-gray-300 hover:bg-white/[0.06]" : "border-black/[0.12] text-gray-800 hover:bg-gray-50"}`}
+          className="rounded-xl border border-black/[0.12] py-2.5 font-medium text-gray-800 transition-opacity hover:bg-gray-50"
         >
           Вернуться ко входу
         </a>

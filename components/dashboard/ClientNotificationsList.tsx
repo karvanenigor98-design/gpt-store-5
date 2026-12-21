@@ -72,7 +72,7 @@ export function ClientNotificationsList({
                 <p
                   className={cn(
                     "flex items-center gap-1.5 text-xs font-semibold md:text-sm",
-                    unreadItem ? (isSubs ? "text-white" : "text-gray-900") : "text-gray-500",
+                    unreadItem ? "text-gray-900" : "text-gray-500",
                   )}
                 >
                   {isChat ? (

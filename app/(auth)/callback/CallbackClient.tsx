@@ -519,7 +519,7 @@ export function CallbackClient() {
   return (
     <div className="w-full">
       <h1
-        className={`mb-2 font-heading text-xl font-bold ${isSubsStore ? "text-white" : "text-gray-900"}`}
+        className="mb-2 font-heading text-xl font-bold text-gray-900"
       >
         Подождите
       </h1>
@@ -529,20 +529,18 @@ export function CallbackClient() {
         className="animate-spin"
         style={{ color: isSubsStore ? SUBS_GREEN : "#10a37f" }}
       />
-      <p className={`text-sm ${isSubsStore ? "text-gray-300" : "text-gray-600"}`}>{status}</p>
+      <p className="text-sm text-gray-600">{status}</p>
       {fatalError && (
         <p
           className={cn(
             "rounded-lg border px-3 py-2 text-xs",
-            isSubsStore
-              ? "border-red-700/40 bg-red-950/50 text-red-300"
-              : "border-red-200 bg-red-50 text-red-700",
+            "border-red-200 bg-red-50 text-red-700",
           )}
         >
           {fatalError}
         </p>
       )}
-      <p className={`text-xs ${isSubsStore ? "text-gray-500" : "text-gray-400"}`}>
+      <p className="text-xs text-gray-400">
         {isSubsStore ? "SPOTIFY STORE" : "GPT STORE"} · если экран не меняется больше 15 сек,{" "}
         <a
           href={isSubsStore ? "/reset-password?site=subs-store" : "/reset-password"}

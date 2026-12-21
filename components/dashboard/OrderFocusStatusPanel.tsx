@@ -26,7 +26,7 @@ export function OrderFocusStatusPanel({ orderId, siteSlug, initialStatus, isSubs
         isSubs ? "border-[#1DB954]/30 bg-[#1DB954]/10" : "border-[#10a37f]/25 bg-[#10a37f]/5",
       )}
     >
-      <p className={cn("text-sm font-bold", isSubs ? "text-white" : "text-gray-900")}>
+      <p className="text-sm font-bold text-gray-900">
         Статус заказа: {customerOrderStatusLabelRu(siteSlug, liveStatus)}
       </p>
       {live.pollError ? (
@@ -34,7 +34,7 @@ export function OrderFocusStatusPanel({ orderId, siteSlug, initialStatus, isSubs
           {live.pollError}
         </p>
       ) : null}
-      <ul className={cn("mt-2 space-y-1 text-sm", isSubs ? "text-gray-300" : "text-gray-600")}>
+      <ul className="mt-2 space-y-1 text-sm text-gray-600">
         {lines.map((line, i) => (
           <li key={`${i}-${line}`}>{line}</li>
         ))}

@@ -26,7 +26,7 @@ function ClientNotificationsPageContent() {
         <div className="flex items-center gap-2">
           <Bell size={20} className={isSubs ? "text-gray-400" : "text-gray-500"} />
           <div>
-            <h1 className={cn("text-lg font-bold md:text-xl", isSubs ? "text-white" : "text-gray-900")}>
+            <h1 className="text-lg font-bold text-gray-900 md:text-xl">
               Уведомления
             </h1>
             {unread > 0 && (
@@ -56,7 +56,7 @@ function ClientNotificationsPageContent() {
       <div
         className={cn(
           "overflow-hidden rounded-xl border",
-          isSubs ? "border-white/10 bg-[#141414]" : "border-gray-200 bg-white",
+          "border-gray-200 bg-white",
         )}
       >
         <ClientNotificationsList

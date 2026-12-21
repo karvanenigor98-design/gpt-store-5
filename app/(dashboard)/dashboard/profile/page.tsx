@@ -60,7 +60,7 @@ export default async function ProfilePage({
     <div className="mx-auto w-full max-w-2xl">
       <h1
         className={`font-heading mb-6 text-2xl font-bold ${
-          siteSlug === "subs-store" ? "text-white" : "text-gray-900"
+          "text-gray-900"
         }`}
       >
         Профиль

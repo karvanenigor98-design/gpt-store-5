@@ -5,9 +5,9 @@ export const CSS_LOAD_GUARD_STYLE = `
 #css-fail-banner{display:none;position:fixed;z-index:2147483647;left:0;right:0;top:0;padding:12px 16px;background:#111827;color:#fff;font:14px/1.4 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 #css-fail-banner button{margin-left:12px;padding:6px 12px;border:0;border-radius:8px;background:#10a37f;color:#fff;font-weight:600;cursor:pointer}
 html,body{margin:0;background:#e9f8f2;color:#111827;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-body[data-site="subs-store"]{background:#e9f8f2!important;color:#111827!important}
-#spotify-landing{min-height:100vh;background:#e9f8f2;color:#111827}
-#spotify-landing header{position:sticky;top:0;z-index:50;background:rgba(233,248,242,.95)}
+body[data-site="subs-store"]{background:#f7f7f5!important;color:#111827!important}
+#spotify-landing{min-height:100vh;background:#f7f7f5;color:#111827}
+#spotify-landing header{position:sticky;top:0;z-index:50;background:rgba(247,247,245,.95)}
 #spotify-landing h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;line-height:1.15;margin:12px 0;color:#111827}
 #spotify-landing h2{font-size:1.35rem;font-weight:700;margin:16px 0 8px;color:#111827}
 #spotify-landing p,#spotify-landing li{color:#4b5563}

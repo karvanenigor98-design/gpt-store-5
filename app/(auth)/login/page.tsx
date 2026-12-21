@@ -34,7 +34,7 @@ export default function LoginPage({
   if (isSubsStore) {
     return (
       <div className="w-full max-w-sm">
-        <h1 className="font-heading mb-8 text-2xl font-bold text-white">
+        <h1 className="font-heading mb-8 text-2xl font-bold text-gray-900">
           Войти в{" "}
           <span style={{ color: "#1DB954" }}>SPOTIFY STORE</span>
         </h1>

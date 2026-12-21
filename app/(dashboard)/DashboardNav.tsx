@@ -96,16 +96,13 @@ export function DashboardMobileNav({ defaultSiteSlug, staffPanelHref }: NavProps
   const siteSlug = resolveSiteSlug(defaultSiteSlug)
   const site = getSiteBySlug(siteSlug)
   const siteQuery = `?site=${siteSlug}`
-  const isSubs = site.slug === 'subs-store'
   const { unread } = useClientNotificationsContext()
 
   return (
     <nav
       className={cn(
         'fixed inset-x-0 bottom-0 z-40 flex border-t md:hidden',
-        isSubs
-          ? 'border-white/10 bg-[#111111] shadow-[0_-6px_24px_rgba(0,0,0,0.45)]'
-          : 'border-gray-200 bg-white shadow-[0_-4px_20px_rgba(0,0,0,0.08)]',
+        'border-gray-200 bg-white shadow-[0_-4px_20px_rgba(0,0,0,0.08)]',
       )}
       style={{ paddingBottom: 'max(env(safe-area-inset-bottom), 0.35rem)' }}
       aria-label="Навигация кабинета"
@@ -136,21 +133,20 @@ export function DashboardMobileNav({ defaultSiteSlug, staffPanelHref }: NavProps
             className={cn(
               'flex min-h-[54px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-0.5 py-1.5 text-[10px] leading-tight transition-colors',
               isActive ? 'font-semibold' : 'font-medium',
-              !isActive &&
-                (isSubs ? 'text-gray-400 hover:text-gray-200' : 'text-gray-600 hover:text-gray-900'),
+              !isActive && 'text-gray-600 hover:text-gray-900',
             )}
           >
             <span
               className={cn(
                 'relative flex items-center justify-center rounded-xl px-2 py-1 transition-colors',
-                isActive && (isSubs ? 'bg-white/12' : 'bg-black/[0.04]'),
+                isActive && 'bg-black/[0.04]',
               )}
               style={isActive ? { color: activeColor } : undefined}
             >
               <Icon
                 size={20}
                 strokeWidth={isActive ? 2.5 : 2}
-                className={cn('shrink-0', !isActive && (isSubs ? 'text-gray-400' : 'text-gray-500'))}
+                className={cn('shrink-0', !isActive && 'text-gray-500')}
                 style={isActive ? { color: activeColor } : undefined}
               />
               {showUnread && (

@@ -335,14 +335,14 @@ export function SpotifyCheckoutFlow() {
                 <div
                   className={cn(
                     "flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold",
-                    isDone ? "text-white" : isCurrent ? "text-[#1DB954]" : "text-white/30",
+                    isDone ? "text-white" : isCurrent ? "text-[#1DB954]" : "text-gray-400",
                   )}
                   style={
                     isDone
                       ? { background: SPOTIFY_ACCENT, border: `2px solid ${SPOTIFY_ACCENT}` }
                       : isCurrent
                         ? { border: `2px solid ${SPOTIFY_ACCENT}`, background: "rgba(29,185,84,0.12)" }
-                        : { border: "2px solid rgba(255,255,255,0.12)", background: "transparent" }
+                        : { border: "2px solid rgba(0,0,0,0.12)", background: "transparent" }
                   }
                 >
                   {isDone ? <Check size={14} /> : n}
@@ -350,7 +350,7 @@ export function SpotifyCheckoutFlow() {
                 <span
                   className={cn(
                     "text-sm",
-                    isCurrent ? "font-semibold text-white" : isDone ? "text-white/70" : "text-white/40",
+                    isCurrent ? "font-semibold text-gray-900" : isDone ? "text-gray-600" : "text-gray-400",
                   )}
                 >
                   {label}
@@ -359,7 +359,7 @@ export function SpotifyCheckoutFlow() {
               {i < STEPS.length - 1 && (
                 <div
                   className="hidden h-px flex-1 md:block"
-                  style={{ background: isDone ? SPOTIFY_ACCENT : "rgba(255,255,255,0.08)" }}
+                  style={{ background: isDone ? SPOTIFY_ACCENT : "rgba(0,0,0,0.08)" }}
                 />
               )}
             </div>
@@ -385,10 +385,10 @@ export function SpotifyCheckoutFlow() {
                 <Sparkles size={12} />
                 Spotify Premium
               </span>
-              <h1 className="font-heading text-2xl font-bold text-white md:text-3xl lg:text-4xl">
+              <h1 className="font-heading text-2xl font-bold text-gray-900 md:text-3xl lg:text-4xl">
                 Выберите тариф
               </h1>
-              <p className="mt-2 max-w-2xl text-sm md:text-base" style={{ color: "rgba(255,255,255,0.5)" }}>
+              <p className="mt-2 max-w-2xl text-sm text-gray-600 md:text-base">
                 Тарифы синхронизированы с лендингом SPOTIFY STORE. Оплата в рублях, активация 10–15 минут.
               </p>
             </div>
@@ -408,23 +408,23 @@ export function SpotifyCheckoutFlow() {
                       "group relative rounded-2xl border p-5 text-left transition-all duration-200",
                       selected
                         ? "border-[#1DB954] shadow-[0_0_32px_rgba(29,185,84,0.18)]"
-                        : "border-white/10 bg-white/[0.03] hover:border-white/20 hover:bg-white/[0.05]",
+                        : "border-black/[0.08] bg-white hover:border-black/[0.16] hover:bg-gray-50",
                     )}
                     style={selected ? { background: "rgba(29,185,84,0.08)" } : undefined}
                   >
                     {plan.isPopular && (
                       <span
                         className="absolute -top-2.5 right-4 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide"
-                        style={{ background: SPOTIFY_ACCENT, color: "#0a0a0a" }}
+                        style={{ background: SPOTIFY_ACCENT, color: "#ffffff" }}
                       >
                         Популярный
                       </span>
                     )}
                     <div className="flex items-start justify-between gap-4">
                       <div className="min-w-0 flex-1">
-                        <p className="text-base font-semibold text-white md:text-lg">{plan.name}</p>
+                        <p className="text-base font-semibold text-gray-900 md:text-lg">{plan.name}</p>
                         {plan.description && (
-                          <p className="mt-1.5 text-xs leading-relaxed md:text-sm" style={{ color: "rgba(255,255,255,0.45)" }}>
+                          <p className="mt-1.5 text-xs leading-relaxed text-gray-600 md:text-sm">
                             {plan.description}
                           </p>
                         )}
@@ -436,11 +436,11 @@ export function SpotifyCheckoutFlow() {
                       </div>
                       <div className="shrink-0 text-right">
                         {plan.oldPrice != null && plan.oldPrice > plan.price && (
-                          <p className="text-xs line-through" style={{ color: "rgba(255,255,255,0.35)" }}>
+                          <p className="text-xs text-gray-400 line-through">
                             {plan.oldPrice.toLocaleString("ru")} ₽
                           </p>
                         )}
-                        <p className="text-xl font-bold text-white md:text-2xl">
+                        <p className="text-xl font-bold text-gray-900 md:text-2xl">
                           {plan.price.toLocaleString("ru")} ₽
                         </p>
                       </div>
@@ -461,17 +461,17 @@ export function SpotifyCheckoutFlow() {
 
             <div
               className="mt-8 flex flex-col gap-4 border-t pt-8 sm:flex-row sm:items-center sm:justify-between"
-              style={{ borderColor: "rgba(255,255,255,0.08)" }}
+              style={{ borderColor: "rgba(0,0,0,0.08)" }}
             >
               {selectedPlan ? (
-                <p className="text-sm" style={{ color: "rgba(255,255,255,0.55)" }}>
+                <p className="text-sm text-gray-600">
                   Выбрано:{" "}
-                  <span className="font-semibold text-white">
+                  <span className="font-semibold text-gray-900">
                     {selectedPlan.name} · {selectedPlan.price.toLocaleString("ru")} ₽
                   </span>
                 </p>
               ) : (
-                <p className="text-sm" style={{ color: "rgba(255,255,255,0.4)" }}>
+                <p className="text-sm text-gray-400">
                   Выберите тариф, чтобы продолжить
                 </p>
               )}
@@ -498,21 +498,21 @@ export function SpotifyCheckoutFlow() {
             transition={{ duration: 0.25 }}
             className="mx-auto w-full max-w-2xl lg:max-w-3xl"
           >
-            <h1 className="font-heading text-2xl font-bold text-white md:text-3xl">Оплата</h1>
-            <p className="mt-2 mb-8 text-sm md:text-base" style={{ color: "rgba(255,255,255,0.5)" }}>
+            <h1 className="font-heading text-2xl font-bold text-gray-900 md:text-3xl">Оплата</h1>
+            <p className="mt-2 mb-8 text-sm text-gray-600 md:text-base">
               Оплата картой РФ или СБП — вы перейдёте на защищённую страницу оплаты.
             </p>
 
             {selectedPlan && (
               <div
                 className="mb-6 flex items-center justify-between rounded-2xl border p-4 md:p-5"
-                style={{ borderColor: "rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.04)" }}
+                style={{ borderColor: "rgba(0,0,0,0.08)", background: "#ffffff" }}
               >
-                <span className="font-medium text-white/90">Spotify Premium · {selectedPlan.name}</span>
-                <span className="text-xl font-bold text-white">
+                <span className="font-medium text-gray-800">Spotify Premium · {selectedPlan.name}</span>
+                <span className="text-xl font-bold text-gray-900">
                   {promoPreview.status === "ok" && selectedPlan ? (
                     <>
-                      <span className="mr-2 text-base font-normal text-white/40 line-through">
+                      <span className="mr-2 text-base font-normal text-gray-400 line-through">
                         {selectedPlan.price.toLocaleString("ru")} ₽
                       </span>
                       {displayPrice.toLocaleString("ru")} ₽
@@ -525,7 +525,7 @@ export function SpotifyCheckoutFlow() {
             )}
 
             <div className="mb-4">
-              <label className="mb-2 block text-sm font-medium text-white/80">Промокод (если есть)</label>
+              <label className="mb-2 block text-sm font-medium text-gray-700">Промокод (если есть)</label>
               <input
                 type="text"
                 value={promoCode}
@@ -534,7 +534,7 @@ export function SpotifyCheckoutFlow() {
                   if (e.key === "Enter") e.preventDefault();
                 }}
                 placeholder="Например: COMP10"
-                className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white outline-none placeholder:text-white/30 focus:border-[#1DB954] focus:ring-2 focus:ring-[#1DB954]/25"
+                className="w-full rounded-xl border border-black/[0.12] bg-white px-4 py-3 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#1DB954] focus:ring-2 focus:ring-[#1DB954]/25"
               />
               {promoPreview.status === "ok" ? (
                 <p className="mt-1.5 text-xs font-medium" style={{ color: SPOTIFY_ACCENT }}>
@@ -556,7 +556,7 @@ export function SpotifyCheckoutFlow() {
                 }}
                 className="mt-0.5 h-4 w-4 rounded accent-[#1DB954]"
               />
-              <span className="text-xs leading-relaxed" style={{ color: "rgba(255,255,255,0.5)" }}>
+              <span className="text-xs leading-relaxed text-gray-600">
                 Я принимаю{" "}
                 <a href="/spotify/terms" className="hover:underline" style={{ color: SPOTIFY_ACCENT }} target="_blank" rel="noopener noreferrer">
                   публичную оферту
@@ -569,7 +569,7 @@ export function SpotifyCheckoutFlow() {
             </label>
 
             {payError && (
-              <p className="mb-4 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+              <p className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                 {payError}
               </p>
             )}
@@ -578,8 +578,8 @@ export function SpotifyCheckoutFlow() {
               <button
                 type="button"
                 onClick={() => goBackToStep(1)}
-                className="rounded-xl px-6 py-3.5 text-sm text-white/60 transition-colors hover:text-white sm:flex-1"
-                style={{ border: "1px solid rgba(255,255,255,0.12)" }}
+                className="rounded-xl px-6 py-3.5 text-sm text-gray-600 transition-colors hover:text-gray-900 sm:flex-1"
+                style={{ border: "1px solid rgba(0,0,0,0.12)" }}
               >
                 ← Назад
               </button>

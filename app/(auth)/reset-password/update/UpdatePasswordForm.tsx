@@ -194,18 +194,14 @@ export function UpdatePasswordForm({ initialSite }: Props) {
     router.refresh();
   }
 
-  const labelClass = cn("mb-1.5 block text-sm font-medium", isSubsStore ? "text-gray-300" : "text-gray-700");
+  const labelClass = "mb-1.5 block text-sm font-medium text-gray-700";
   const inputClass = (hasError: boolean) =>
     cn(
       "w-full rounded-xl border px-3.5 py-2.5 pr-10 text-sm outline-none transition-shadow",
       isSubsStore
         ? "focus:border-[#1DB954] focus:ring-2 focus:ring-[#1DB954]/30"
         : "focus:border-[#10a37f] focus:ring-2 focus:ring-[#10a37f]/30",
-      hasError
-        ? "border-red-400"
-        : isSubsStore
-          ? "border-white/[0.15] bg-white/[0.06] text-white placeholder:text-gray-500"
-          : "border-black/[0.12]"
+      hasError ? "border-red-400" : "border-black/[0.12] bg-white text-gray-900",
     );
 
   if (bootstrapping) {
@@ -223,7 +219,7 @@ export function UpdatePasswordForm({ initialSite }: Props) {
         className={cn(
           "rounded-lg border px-3 py-2 text-xs",
           isSubsStore
-            ? "border-[#1DB954]/30 bg-[#1DB954]/10 text-[#a7f3c0]"
+            ? "border-[#1DB954]/30 bg-[#1DB954]/10 text-[#15803d]"
             : "border-[#10a37f]/30 bg-[#10a37f]/10 text-teal-800",
         )}
       >
@@ -241,7 +237,7 @@ export function UpdatePasswordForm({ initialSite }: Props) {
           />
           <button
             type="button"
-            className={cn("absolute right-3 top-1/2 -translate-y-1/2", isSubsStore ? "text-gray-500 hover:text-gray-300" : "text-gray-400 hover:text-gray-600")}
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
             onClick={() => setShowPassword((v) => !v)}
           >
             {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -262,7 +258,7 @@ export function UpdatePasswordForm({ initialSite }: Props) {
           />
           <button
             type="button"
-            className={cn("absolute right-3 top-1/2 -translate-y-1/2", isSubsStore ? "text-gray-500 hover:text-gray-300" : "text-gray-400 hover:text-gray-600")}
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
             onClick={() => setShowConfirm((v) => !v)}
           >
             {showConfirm ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -272,7 +268,7 @@ export function UpdatePasswordForm({ initialSite }: Props) {
       </div>
 
       {serverError && (
-        <p className={cn("rounded-lg border px-3 py-2 text-sm", isSubsStore ? "border-red-700/40 bg-red-950/50 text-red-400" : "border-red-200 bg-red-50 text-red-600")}>
+        <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-600">
           {serverError}
         </p>
       )}

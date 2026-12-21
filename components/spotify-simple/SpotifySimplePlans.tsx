@@ -157,9 +157,9 @@ export function SpotifySimplePlans({ initialPlans }: { initialPlans: SpotifyPlan
           ))}
         </div>
 
-        <div className="plans-grid grid items-start gap-3 md:grid-cols-3 md:gap-4">
+        <div className="plans-grid grid items-stretch gap-3 md:grid-cols-3 md:gap-4">
           {m1 ? (
-            <article className="flex flex-col rounded-2xl border border-black/[0.08] bg-white p-5 shadow-sm">
+            <article className="flex h-full flex-col rounded-2xl border border-black/[0.08] bg-white p-5 shadow-sm">
               <Smartphone className="h-8 w-8 text-[#1DB954]" strokeWidth={2} aria-hidden />
               <h2 className="font-heading mt-2 text-xl font-bold text-gray-900">1 месяц</h2>
               <p className="mt-1 text-[15px] leading-6 text-gray-600">{m1.description}</p>
@@ -169,14 +169,14 @@ export function SpotifySimplePlans({ initialPlans }: { initialPlans: SpotifyPlan
                 ))}
               </ul>
               <PlanPrice plan={m1} />
-              <div className="mt-3">
+              <div className="mt-auto pt-3">
                 <ConnectBtn plan={m1} />
               </div>
             </article>
           ) : null}
 
           {m3 ? (
-            <article className="relative flex flex-col rounded-2xl border-2 border-[#1DB954] bg-white p-5 shadow-md">
+            <article className="relative flex h-full flex-col rounded-2xl border-2 border-[#1DB954] bg-white p-5 shadow-md">
               <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 rounded-full bg-[#b8f05c] px-3 py-1 text-[12px] font-semibold text-[#1f3d12]">
                 Самый популярный
               </span>
@@ -192,14 +192,14 @@ export function SpotifySimplePlans({ initialPlans }: { initialPlans: SpotifyPlan
                 <p className="mt-2 text-[12px] font-semibold text-[#15803d]">{m3.savingsText}</p>
               ) : null}
               <PlanPrice plan={m3} />
-              <div className="mt-3">
+              <div className="mt-auto pt-3">
                 <ConnectBtn plan={m3} />
               </div>
             </article>
           ) : null}
 
           {m12 ? (
-            <article className="flex flex-col rounded-2xl border border-black/[0.08] bg-white p-5 shadow-sm">
+            <article className="flex h-full flex-col rounded-2xl border border-black/[0.08] bg-white p-5 shadow-sm">
               <Crown className="h-8 w-8 text-[#1DB954]" strokeWidth={2} aria-hidden />
               <h2 className="font-heading mt-2 text-xl font-bold text-gray-900">12 месяцев</h2>
               <p className="mt-1 text-[15px] leading-6 text-gray-600">{m12.description}</p>
@@ -212,7 +212,7 @@ export function SpotifySimplePlans({ initialPlans }: { initialPlans: SpotifyPlan
                 <p className="mt-2 text-[12px] font-semibold text-[#15803d]">{m12.savingsText}</p>
               ) : null}
               <PlanPrice plan={m12} />
-              <div className="mt-3">
+              <div className="mt-auto pt-3">
                 <ConnectBtn plan={m12} />
               </div>
             </article>
@@ -220,9 +220,9 @@ export function SpotifySimplePlans({ initialPlans }: { initialPlans: SpotifyPlan
         </div>
 
         {m6 || neu ? (
-          <div className="mt-3 grid items-start gap-3 md:grid-cols-2 md:gap-4">
+          <div className="mt-3 grid items-stretch gap-3 md:grid-cols-2 md:gap-4">
             {m6 ? (
-              <article className="flex flex-col rounded-2xl border border-black/[0.08] bg-white p-5 shadow-sm">
+              <article className="flex h-full flex-col rounded-2xl border border-black/[0.08] bg-white p-5 shadow-sm">
                 <Users className="h-8 w-8 text-[#1DB954]" strokeWidth={2} aria-hidden />
                 <h2 className="font-heading mt-2 text-xl font-bold text-gray-900">6 месяцев</h2>
                 <p className="mt-1 text-[15px] leading-6 text-gray-600">{m6.description}</p>
@@ -232,13 +232,13 @@ export function SpotifySimplePlans({ initialPlans }: { initialPlans: SpotifyPlan
                   ))}
                 </ul>
                 <PlanPrice plan={m6} />
-                <div className="mt-3">
+                <div className="mt-auto pt-3">
                   <ConnectBtn plan={m6} />
                 </div>
               </article>
             ) : null}
             {neu ? (
-              <article className="flex flex-col rounded-2xl border border-black/[0.08] bg-white p-5 shadow-sm">
+              <article className="flex h-full flex-col rounded-2xl border border-black/[0.08] bg-white p-5 shadow-sm">
                 <Star className="h-8 w-8 text-[#1DB954]" strokeWidth={2} aria-hidden />
                 <h2 className="font-heading mt-2 text-xl font-bold text-gray-900">Новый аккаунт</h2>
                 <p className="mt-1 text-[15px] leading-6 text-gray-600">{neu.description}</p>
@@ -248,7 +248,7 @@ export function SpotifySimplePlans({ initialPlans }: { initialPlans: SpotifyPlan
                   ))}
                 </ul>
                 <PlanPrice plan={neu} />
-                <div className="mt-3">
+                <div className="mt-auto pt-3">
                   <ConnectBtn plan={neu} />
                 </div>
               </article>

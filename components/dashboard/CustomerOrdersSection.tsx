@@ -51,7 +51,7 @@ class OrdersCardsErrorBoundary extends Component<{ children: ReactNode; chatHref
             this.props.isSubs ? "border-amber-500/30 bg-amber-500/10" : "border-amber-200 bg-amber-50",
           )}
         >
-          <p className={cn("text-sm font-bold", this.props.isSubs ? "text-white" : "text-gray-900")}>
+          <p className="text-sm font-bold text-gray-900">
             Не удалось отобразить карточки заказов
           </p>
           <p className={cn("mt-1 text-sm", this.props.isSubs ? "text-gray-400" : "text-gray-600")}>
@@ -94,10 +94,10 @@ export function CustomerOrdersSection({
         <div
           className={cn(
             "rounded-2xl border p-10 text-center",
-            isSubs ? "border-white/10 bg-[#161616]" : "border-black/[0.07] bg-gray-50",
+            "border-black/[0.07] bg-gray-50",
           )}
         >
-          <p className={cn("mb-1 font-medium", isSubs ? "text-gray-100" : "text-gray-600")}>
+          <p className="mb-1 font-medium text-gray-600">
             Заказов пока нет
           </p>
           <p className={cn("mb-5 text-sm", isSubs ? "text-gray-400" : "text-gray-400")}>

@@ -75,13 +75,9 @@ export function MessageBubble({
           className={cn(
             "mt-auto flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold",
             isAI
-              ? isSubs
-                ? "bg-violet-500/20 text-violet-200"
-                : "bg-violet-100 text-violet-700"
+              ? "bg-violet-100 text-violet-700"
               : isAuto
-                ? isSubs
-                  ? "bg-emerald-500/20 text-emerald-200"
-                  : "bg-emerald-100 text-emerald-800"
+                ? "bg-emerald-100 text-emerald-800"
                 : isSubs
                   ? "bg-[#1DB954]/20 text-[#1DB954]"
                   : "bg-blue-100 text-blue-700",
@@ -109,15 +105,11 @@ export function MessageBubble({
                 ? "rounded-tr-sm bg-[#1DB954] text-white"
                 : "rounded-tr-sm bg-[#10a37f] text-white"
               : isAI
-                ? isSubs
-                  ? "rounded-tl-sm border border-violet-500/25 bg-violet-500/10 text-violet-100"
-                  : "rounded-tl-sm border border-violet-100 bg-violet-50 text-violet-900"
+                ? "rounded-tl-sm border border-violet-100 bg-violet-50 text-violet-900"
                 : isAuto
-                  ? isSubs
-                    ? "rounded-tl-sm border border-emerald-500/30 bg-emerald-500/10 text-emerald-100"
-                    : "rounded-tl-sm border border-emerald-100 bg-emerald-50 text-emerald-900"
+                  ? "rounded-tl-sm border border-emerald-100 bg-emerald-50 text-emerald-900"
                   : isSubs
-                    ? "rounded-tl-sm border border-white/10 bg-[#1c1c1c] text-gray-100"
+                    ? "rounded-tl-sm border border-gray-100 bg-white text-gray-800 shadow-sm"
                     : "rounded-tl-sm border border-gray-100 bg-white text-gray-800 shadow-sm",
           )}
         >
@@ -129,7 +121,7 @@ export function MessageBubble({
               }}
               className={cn(
                 "mb-2 flex w-full gap-1.5 rounded-lg border px-2 py-1.5 text-left text-xs transition-colors hover:opacity-90",
-                isSubs ? "border-white/10 bg-black/25 text-gray-300" : "border-black/10 bg-black/5 text-gray-600",
+                "border-black/10 bg-black/5 text-gray-600",
                 onJumpToMessage && "cursor-pointer",
               )}
             >

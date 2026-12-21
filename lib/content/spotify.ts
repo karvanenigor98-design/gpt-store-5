@@ -1,6 +1,7 @@
 import { CreditCard, Clock3, Shield, Headphones, Smartphone, Music, Users, Star } from "lucide-react";
 
 export const SPOTIFY_ACCENT = "#1DB954";
+export const SPOTIFY_PAGE_BG = "#f7f7f5";
 export const SPOTIFY_GLOW = "rgba(29,185,84,0.15)";
 export const SPOTIFY_BORDER = "rgba(255,255,255,0.08)";
 

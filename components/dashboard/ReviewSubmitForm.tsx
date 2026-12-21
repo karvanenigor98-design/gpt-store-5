@@ -46,18 +46,18 @@ export function ReviewSubmitForm({ siteSlug = "gpt-store" }: ReviewSubmitFormPro
       onSubmit={handleSubmit}
       className={cn(
         "rounded-2xl border p-5 shadow-sm",
-        isSubs ? "border-white/10 bg-[#161616]" : "border-black/10 bg-white",
+        "border-black/10 bg-white",
       )}
     >
-      <h3 className={cn("font-heading text-lg font-bold", isSubs ? "text-white" : "text-gray-900")}>
+      <h3 className="font-heading text-lg font-bold text-gray-900">
         Оставить отзыв
       </h3>
-      <p className={cn("mt-1 text-sm", isSubs ? "text-gray-400" : "text-gray-500")}>
+      <p className="mt-1 text-sm text-gray-500">
         Отзыв появится на лендинге после проверки администратором.
       </p>
 
       <div className="mt-4">
-        <label className={cn("mb-2 block text-sm font-medium", isSubs ? "text-gray-300" : "text-gray-700")}>
+        <label className="mb-2 block text-sm font-medium text-gray-700">
           Оценка
         </label>
         <div className="flex gap-1">
@@ -68,7 +68,7 @@ export function ReviewSubmitForm({ siteSlug = "gpt-store" }: ReviewSubmitFormPro
               onClick={() => setRating(n)}
               className={cn(
                 "text-2xl transition-colors",
-                n <= rating ? "text-amber-400" : isSubs ? "text-gray-600" : "text-gray-200",
+                n <= rating ? "text-amber-400" : "text-gray-200",
               )}
               aria-label={`${n} звёзд`}
             >
@@ -79,7 +79,7 @@ export function ReviewSubmitForm({ siteSlug = "gpt-store" }: ReviewSubmitFormPro
       </div>
 
       <div className="mt-4">
-        <label className={cn("mb-2 block text-sm font-medium", isSubs ? "text-gray-300" : "text-gray-700")}>
+        <label className="mb-2 block text-sm font-medium text-gray-700">
           Текст отзыва
         </label>
         <textarea
@@ -91,7 +91,7 @@ export function ReviewSubmitForm({ siteSlug = "gpt-store" }: ReviewSubmitFormPro
           className={cn(
             "w-full rounded-xl border px-3 py-2 text-sm outline-none focus:ring-2",
             isSubs
-              ? "border-white/10 bg-[#111111] text-gray-100 placeholder:text-gray-600 focus:border-[#1DB954] focus:ring-[#1DB954]/25"
+              ? "border-gray-200 text-gray-900 placeholder:text-gray-400 focus:border-[#1DB954] focus:ring-[#1DB954]/20"
               : "border-gray-200 text-gray-900 placeholder:text-gray-400 focus:border-[#10a37f] focus:ring-[#10a37f]/20",
           )}
           placeholder="Расскажите о вашем опыте..."

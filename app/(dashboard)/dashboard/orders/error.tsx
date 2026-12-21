@@ -30,10 +30,10 @@ export default function OrdersPageError({
         isSubs ? "border-amber-500/30 bg-amber-500/10" : "border-amber-200 bg-amber-50"
       }`}
     >
-      <h2 className={`text-lg font-bold ${isSubs ? "text-white" : "text-gray-900"}`}>
+      <h2 className="text-lg font-bold text-gray-900">
         Не удалось открыть заказ
       </h2>
-      <p className={`mt-2 text-sm ${isSubs ? "text-gray-300" : "text-gray-600"}`}>
+      <p className="mt-2 text-sm text-gray-600">
         Войдите в кабинет {brand} тем же email, что указывали при оформлении, затем откройте раздел
         заказов.
       </p>
@@ -50,7 +50,7 @@ export default function OrdersPageError({
         <Link
           href={ordersHref}
           className={`rounded-xl border px-5 py-2.5 text-sm font-semibold hover:bg-black/5 ${
-            isSubs ? "border-white/20 text-white hover:bg-white/10" : "border-gray-200 text-gray-800"
+            "border-gray-200 text-gray-800"
           }`}
         >
           {orderId ? "К заказу" : "Все заказы"}
@@ -58,7 +58,7 @@ export default function OrdersPageError({
         <Link
           href={`/login?site=${site}&returnUrl=${loginReturn}`}
           className={`rounded-xl border px-5 py-2.5 text-sm font-semibold ${
-            isSubs ? "border-white/20 text-white hover:bg-white/10" : "border-gray-200 text-gray-800"
+            "border-gray-200 text-gray-800"
           }`}
         >
           Войти

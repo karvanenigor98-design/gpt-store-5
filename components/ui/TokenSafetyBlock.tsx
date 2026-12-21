@@ -48,7 +48,7 @@ export function TokenSafetyBlock({
     <div
       className={cn(
         "rounded-2xl border",
-        isSubs ? "border-white/10 bg-[#161616]" : "border-black/[0.08] bg-white",
+        isSubs ? "border-black/[0.08] bg-white" : "border-black/[0.08] bg-white",
         className,
       )}
     >
@@ -62,7 +62,7 @@ export function TokenSafetyBlock({
           <span
             className={cn(
               "text-sm font-semibold",
-              isSubs ? "text-white" : "text-gray-800",
+              "text-gray-800",
             )}
           >
             Как работает подключение
@@ -91,13 +91,13 @@ export function TokenSafetyBlock({
             <div
               className={cn(
                 "space-y-5 border-t px-5 pb-5 pt-4",
-                isSubs ? "border-white/10" : "border-black/[0.06]",
+                "border-black/[0.06]",
               )}
             >
               <p
                 className={cn(
                   "text-sm leading-relaxed",
-                  isSubs ? "text-gray-300" : "text-gray-700",
+                  "text-gray-700",
                 )}
               >
                 Как работает подключение: выберите тариф, оплатите заказ и дождитесь сообщения специалиста
@@ -111,9 +111,7 @@ export function TokenSafetyBlock({
                     key={fact.title}
                     className={cn(
                       "rounded-xl border p-3",
-                      isSubs
-                        ? "border-white/10 bg-[#1a1a1a]"
-                        : "border-black/[0.06] bg-gray-50",
+                      "border-black/[0.06] bg-gray-50",
                     )}
                   >
                     <div className="mb-1.5 flex items-center gap-1.5">
@@ -121,7 +119,7 @@ export function TokenSafetyBlock({
                       <span
                         className={cn(
                           "text-xs font-semibold",
-                          isSubs ? "text-white" : "text-gray-800",
+                          "text-gray-800",
                         )}
                       >
                         {fact.title}
@@ -130,7 +128,7 @@ export function TokenSafetyBlock({
                     <p
                       className={cn(
                         "text-xs leading-relaxed",
-                        isSubs ? "text-gray-400" : "text-gray-700",
+                        "text-gray-700",
                       )}
                     >
                       {fact.body}
@@ -153,7 +151,7 @@ export function TokenSafetyBlock({
                     <MessageCircle size={16} />
                     Написать в поддержку
                   </Link>
-                  <span className={cn("text-xs sm:pl-2", isSubs ? "text-gray-400" : "text-gray-700")}>
+                  <span className="text-xs text-gray-700 sm:pl-2">
                     Откроется чат сайта — там специалист подскажет, что делать дальше.
                   </span>
                 </div>

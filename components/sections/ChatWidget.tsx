@@ -427,7 +427,7 @@ export function ChatWidget({ siteSlug = "gpt-store" }: ChatWidgetProps) {
       <div
         className={cn(
           "overflow-hidden rounded-2xl shadow-2xl transition-all duration-300",
-          isSubsStore ? "border border-white/10 bg-[#111111]" : "border border-gray-200 bg-white",
+          "border border-gray-200 bg-white",
           open
             ? "h-[min(560px,calc(100dvh-6rem))] w-[min(380px,calc(100vw-2rem))] translate-y-0 opacity-100"
             : "pointer-events-none h-0 w-0 translate-y-4 opacity-0",
