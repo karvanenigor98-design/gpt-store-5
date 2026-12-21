@@ -94,7 +94,7 @@ export default async function RootLayout({
         data-site={isSpotify ? "subs-store" : "gpt-store"}
         className={
           isSpotify
-            ? "min-h-screen bg-[#0a0a0a] font-sans text-white antialiased"
+            ? "min-h-screen bg-[#e9f8f2] font-sans text-foreground antialiased"
             : "min-h-screen bg-white font-sans text-foreground antialiased"
         }
       >
