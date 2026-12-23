@@ -152,12 +152,18 @@ export function ChatWindow({
             ? `/api/subs/chat/messages?thread_id=${encodeURIComponent(sessionId)}`
             : `/api/chat/messages?session_id=${encodeURIComponent(sessionId)}`;
       const res = await fetchChat(url);
-      const data = (await res.json()) as {
+      const raw = await res.text();
+      let data: {
         messages?: ChatMessage[];
         error?: string;
         ok?: boolean;
         code?: string;
       };
+      try {
+        data = JSON.parse(raw) as typeof data;
+      } catch {
+        throw new Error("Ошибка загрузки");
+      }
       if (!res.ok) {
         const hint =
           data.error ??

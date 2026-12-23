@@ -22,6 +22,9 @@ import type { ChatMessage } from "@/types";
 import type { Json } from "@/types/database";
 
 export const maxDuration = 20;
+export const dynamic = "force-dynamic";
+
+const MESSAGE_PAGE_LIMIT = 2000;
 
 type SessionAccessRow = {
   id: string;
@@ -66,102 +69,125 @@ function canAccessSessionRow(
   return canAccessSupportSession(authUserId, session.user_id, isStaff);
 }
 
-export async function GET(req: NextRequest) {
-  const sessionId = req.nextUrl.searchParams.get("session_id")?.trim();
-  if (!sessionId) {
-    return NextResponse.json({ error: "session_id обязателен" }, { status: 400 });
-  }
-
-  const supabase = await createClient();
-  const { user } = await readGptCookieUser(supabase);
-  if (!user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-
-  const role = await resolveGptStaffRole(user);
-  const isStaff = role === "admin" || role === "operator";
-
-  const { data: sessionRow, error: sessionError } = await supabaseAdmin
-    .from("chat_sessions")
-    .select("id, user_id, type, staff_peer_id, site_id")
-    .eq("id", sessionId)
-    .maybeSingle();
-
-  if (sessionError || !sessionRow?.id) {
-    return NextResponse.json({ error: "Сессия не найдена" }, { status: 404 });
-  }
-
-  const session = sessionRow as SessionAccessRow;
-
-  if (!isStaff && session.type !== "operator" && session.type !== "ai") {
-    return NextResponse.json({ error: "Нет доступа" }, { status: 403 });
-  }
-
-  if (!canAccessSessionRow(user.id, session, isStaff)) {
-    return NextResponse.json({ error: "Нет доступа" }, { status: 403 });
-  }
-
-  const { data: messages, error: msgError } = await supabaseAdmin
-    .from("chat_messages")
-    .select("*")
-    .eq("session_id", sessionId)
-    .order("created_at", { ascending: true })
-    .limit(50000);
-
-  if (msgError) {
-    return NextResponse.json({ error: "Не удалось загрузить сообщения" }, { status: 500 });
-  }
-
-  const list = (messages ?? []) as ChatMessage[];
-  const byId = new Map(list.map((m) => [m.id, m]));
-  const withReply = list.map((m) => {
-    const replyToId = (m as ChatMessage & { reply_to_message_id?: string | null }).reply_to_message_id ?? null;
-    const visibleMessage = applyDeletedVisibility(m);
-    if (!replyToId) return visibleMessage;
-    const target = byId.get(replyToId);
-    return {
-      ...visibleMessage,
-      reply_to_message: target
-        ? {
-            id: target.id,
-            sender_type: target.sender_type,
-            content: applyDeletedVisibility(target).content,
-            is_deleted: (target as ChatMessage & { is_deleted?: boolean }).is_deleted ?? false,
-          }
-        : {
-            id: replyToId,
-            sender_type: "auto",
-            content: "Исходное сообщение недоступно",
-            is_deleted: false,
-          },
-    } as ChatMessage;
-  });
-
-  if (isStaff) {
+async function markSessionMessagesRead(params: {
+  sessionId: string;
+  siteId: string | null;
+  isStaff: boolean;
+  userId: string;
+}): Promise<void> {
+  if (params.isStaff) {
     await supabaseAdmin
       .from("chat_messages")
       .update({ is_read: true })
-      .eq("session_id", sessionId)
+      .eq("session_id", params.sessionId)
       .eq("sender_type", "client")
       .eq("is_read", false);
     const subsChat =
-      session.site_id != null ? await isChatSessionForSubsStore(session.site_id) : false;
+      params.siteId != null ? await isChatSessionForSubsStore(params.siteId) : false;
     const notifAdmin = subsChat ? createSubsStoreAdminClient() : createAdminClient();
     if (notifAdmin) {
       await markStaffChatNotificationsRead(notifAdmin, {
-        entityId: sessionId,
-        userId: user.id,
+        entityId: params.sessionId,
+        userId: params.userId,
       });
     }
-  } else {
-    await supabaseAdmin
-      .from("chat_messages")
-      .update({ is_read: true })
-      .eq("session_id", sessionId)
-      .in("sender_type", ["operator", "admin", "auto", "ai"]);
+    return;
   }
 
-  return NextResponse.json({ messages: withReply });
+  await supabaseAdmin
+    .from("chat_messages")
+    .update({ is_read: true })
+    .eq("session_id", params.sessionId)
+    .in("sender_type", ["operator", "admin", "auto", "ai"]);
+}
+
+export async function GET(req: NextRequest) {
+  try {
+    const sessionId = req.nextUrl.searchParams.get("session_id")?.trim();
+    if (!sessionId) {
+      return NextResponse.json({ error: "session_id обязателен" }, { status: 400 });
+    }
+
+    const supabase = await createClient();
+    const { user } = await readGptCookieUser(supabase);
+    if (!user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const role = await resolveGptStaffRole(user);
+    const isStaff = role === "admin" || role === "operator";
+
+    const { data: sessionRow, error: sessionError } = await supabaseAdmin
+      .from("chat_sessions")
+      .select("id, user_id, type, staff_peer_id, site_id")
+      .eq("id", sessionId)
+      .maybeSingle();
+
+    if (sessionError || !sessionRow?.id) {
+      return NextResponse.json({ error: "Сессия не найдена" }, { status: 404 });
+    }
+
+    const session = sessionRow as SessionAccessRow;
+
+    if (!isStaff && session.type !== "operator" && session.type !== "ai") {
+      return NextResponse.json({ error: "Нет доступа" }, { status: 403 });
+    }
+
+    if (!canAccessSessionRow(user.id, session, isStaff)) {
+      return NextResponse.json({ error: "Нет доступа" }, { status: 403 });
+    }
+
+    const { data: messages, error: msgError } = await supabaseAdmin
+      .from("chat_messages")
+      .select("*")
+      .eq("session_id", sessionId)
+      .order("created_at", { ascending: false })
+      .limit(MESSAGE_PAGE_LIMIT);
+
+    if (msgError) {
+      return NextResponse.json({ error: "Не удалось загрузить сообщения" }, { status: 500 });
+    }
+
+    const list = ((messages ?? []) as ChatMessage[]).slice().reverse();
+    const byId = new Map(list.map((m) => [m.id, m]));
+    const withReply = list.map((m) => {
+      const replyToId =
+        (m as ChatMessage & { reply_to_message_id?: string | null }).reply_to_message_id ?? null;
+      const visibleMessage = applyDeletedVisibility(m);
+      if (!replyToId) return visibleMessage;
+      const target = byId.get(replyToId);
+      return {
+        ...visibleMessage,
+        reply_to_message: target
+          ? {
+              id: target.id,
+              sender_type: target.sender_type,
+              content: applyDeletedVisibility(target).content,
+              is_deleted: (target as ChatMessage & { is_deleted?: boolean }).is_deleted ?? false,
+            }
+          : {
+              id: replyToId,
+              sender_type: "auto",
+              content: "Исходное сообщение недоступно",
+              is_deleted: false,
+            },
+      } as ChatMessage;
+    });
+
+    deferWork(
+      markSessionMessagesRead({
+        sessionId,
+        siteId: session.site_id,
+        isStaff,
+        userId: user.id,
+      }).catch((err) => console.error("[chat/messages] mark read:", err)),
+    );
+
+    return NextResponse.json({ messages: withReply });
+  } catch (err) {
+    console.error("[chat/messages] GET", err);
+    return NextResponse.json({ error: "Не удалось загрузить сообщения" }, { status: 500 });
+  }
 }
 
 export async function POST(req: NextRequest) {
