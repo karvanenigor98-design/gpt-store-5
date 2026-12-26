@@ -202,6 +202,20 @@ export async function POST(req: NextRequest) {
   } catch {
     return NextResponse.json({ error: "Неверный формат запроса" }, { status: 400 });
   }
+  try {
+    return await postChatMessage(body);
+  } catch (err) {
+    console.error("[chat/messages] POST", err);
+    return NextResponse.json({ error: "Не удалось отправить сообщение" }, { status: 500 });
+  }
+}
+
+async function postChatMessage(body: {
+  session_id?: string;
+  content?: string;
+  attachment?: { url: string; type: string; name: string } | null;
+  reply_to_message_id?: string | null;
+}) {
 
   const sessionId = body.session_id?.trim();
   const content = typeof body.content === "string" ? body.content : "";
@@ -283,22 +297,24 @@ export async function POST(req: NextRequest) {
 
   const nowIso = new Date().toISOString();
   if (session.type === "operator" || session.type === "ai") {
-    // App-layer touch: do not rely only on DB trigger for room sort / pickBest.
-    await supabaseAdmin
-      .from("chat_sessions")
-      .update({
-        last_message_at: nowIso,
-        ...(isStaff ? { last_operator_reply_at: nowIso } : {}),
-      })
-      .eq("id", sessionId);
-
-    if (!isStaff) {
-      await supabaseAdmin
-        .from("chat_sessions")
-        .update({ first_message_at: nowIso })
-        .eq("id", sessionId)
-        .is("first_message_at", null);
-    }
+    deferWork(
+      (async () => {
+        await supabaseAdmin
+          .from("chat_sessions")
+          .update({
+            last_message_at: nowIso,
+            ...(isStaff ? { last_operator_reply_at: nowIso } : {}),
+          })
+          .eq("id", sessionId);
+        if (!isStaff) {
+          await supabaseAdmin
+            .from("chat_sessions")
+            .update({ first_message_at: nowIso })
+            .eq("id", sessionId)
+            .is("first_message_at", null);
+        }
+      })(),
+    );
   }
 
   const textForNotify = isBlankMessage(content) ? body.attachment?.name || "вложение" : content;

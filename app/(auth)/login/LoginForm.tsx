@@ -72,7 +72,7 @@ export function LoginForm() {
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       credentials: "include",
       body: JSON.stringify({ email, password, returnUrl: effectiveReturnUrl }),
-      signal: AbortSignal.timeout(15_000),
+      signal: AbortSignal.timeout(25_000),
     }).catch(() => null);
 
     if (sidecar?.ok) {

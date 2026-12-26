@@ -375,11 +375,18 @@ export function ChatWindow({
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
         });
-        const data = (await res.json()) as {
+        const raw = await res.text();
+        let data: {
           error?: string;
           message?: ChatMessage;
           autoReply?: ChatMessage | null;
-        };
+        } = {};
+        try {
+          data = JSON.parse(raw) as typeof data;
+        } catch {
+          if (!res.ok) throw chatNetworkError();
+          throw new Error("Ошибка отправки");
+        }
         if (!res.ok) throw new Error(data.error ?? "Ошибка отправки");
         return data;
       } catch (err) {

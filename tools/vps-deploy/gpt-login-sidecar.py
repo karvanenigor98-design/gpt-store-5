@@ -18,7 +18,7 @@ BIND = os.environ.get("BIND", "127.0.0.1")
 PORT = int(os.environ.get("PORT", "3099"))
 IPS = [
     ip.strip()
-    for ip in os.environ.get("GOTRUE_IPS", "8.6.112.0,8.47.69.0").split(",")
+    for ip in os.environ.get("GOTRUE_IPS", "8.6.112.5,8.47.69.5").split(",")
     if ip.strip()
 ]
 ORIGIN = os.environ.get("SITE_ORIGIN", "https://gptplus-store.ru").rstrip("/")

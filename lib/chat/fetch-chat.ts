@@ -10,11 +10,14 @@ export function chatNetworkError(): Error {
 }
 
 export async function fetchChat(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
-  const attempts = 2;
+  const method = (init?.method ?? "GET").toUpperCase();
+  const mutating = method !== "GET" && method !== "HEAD";
+  const attempts = mutating ? 1 : 2;
+  const timeoutMs = mutating ? 25_000 : 18_000;
   let last: unknown;
   for (let i = 0; i < attempts; i++) {
     const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 18_000);
+    const timer = window.setTimeout(() => controller.abort(), timeoutMs);
     try {
       const res = await fetch(input, {
         ...init,
